@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://dxs66y8t8ky36" path="res://scripts/player.gd" id="1_onrkg"]
 [ext_resource type="Texture2D" uid="uid://c4j0iyg1wo5u1" path="res://assets/hand.png" id="3_hqtel"]
 [ext_resource type="Script" uid="uid://dt3diuvuunfc5" path="res://scripts/weapon.gd" id="3_sweqy"]
+[ext_resource type="Texture2D" uid="uid://lw2whskrk8yx" path="res://assets/ui/Exp_Bar_under.png" id="4_y4r1p"]
+[ext_resource type="Texture2D" uid="uid://bnr0dliw2p66v" path="res://assets/ui/Exp_Bar.png" id="5_d2wvv"]
 [ext_resource type="Texture2D" uid="uid://do0tppldwu4rg" path="res://assets/game_jam_sword_placeholder.png" id="6_smehm"]
 [ext_resource type="Texture2D" uid="uid://e3gblwht7f1i" path="res://assets/health_bar.png" id="7_fjrip"]
 [ext_resource type="AudioStream" uid="uid://yjqb8k5uhyod" path="res://sfx/Combat and Gore/kick.wav" id="7_smehm"]
@@ -53,8 +55,9 @@ _data = {
 [sub_resource type="CircleShape2D" id="CircleShape2D_2hs0m"]
 radius = 0.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_1jxqw"]
-radius = 9.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3v2ag"]
+radius = 15.0
+height = 52.0
 
 [sub_resource type="Animation" id="Animation_d2wvv"]
 length = 0.001
@@ -192,6 +195,16 @@ offset_top = -1.0
 offset_right = 101.0
 offset_bottom = 22.0
 
+[node name="TextureProgressBar2" type="TextureProgressBar" parent="Camera2D" unique_id=66445494]
+offset_left = -204.0
+offset_top = -81.0
+offset_right = -140.0
+offset_bottom = -78.0
+max_value = 10.0
+exp_edit = true
+texture_under = ExtResource("4_y4r1p")
+texture_progress = ExtResource("5_d2wvv")
+
 [node name="pivot" type="Node2D" parent="." unique_id=1020864102]
 position = Vector2(0, 9)
 
@@ -216,8 +229,8 @@ script = ExtResource("3_sweqy")
 scale = Vector2(0.25, 0.25)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="pivot/CharacterBody2D/Area2D" unique_id=1259365196]
-position = Vector2(1.1920929e-07, -13)
-shape = SubResource("CircleShape2D_1jxqw")
+position = Vector2(1.1920929e-07, -19)
+shape = SubResource("CapsuleShape2D_3v2ag")
 disabled = true
 
 [node name="Sprite2D" type="Sprite2D" parent="pivot/CharacterBody2D/Area2D" unique_id=660893303]

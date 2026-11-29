@@ -17,6 +17,7 @@ extends Node2D
 @onready var yellow_basic_timer = $YellowBasicTimer
 @onready var yellow_projectile_timer = $YellowProjectileTimer
 @onready var yellow_basic_grunt_timer = $YellowBasicGruntTimer
+@onready var yellow_basic_spawner_timer = $YellowBasicSpawnerTimer
 
 @onready var shop_window1 = $Node2D/shop_window/TextureButton
 @onready var shop_window2 = $Node2D/shop_window2/TextureButton2
@@ -44,6 +45,7 @@ var red_projectile_grunt_spawn_cooldown = 4
 var yellow_basic_spawn_cooldown = 1.0
 var yellow_projectile_spawn_cooldown = 2
 var yellow_basic_grunt_spawn_cooldown = 1.4
+var yellow_basic_spawner_spawn_cooldown = 4
 
 var current_wave = 1
 var rand_enemy
@@ -129,10 +131,12 @@ func _start_wave(wave: int):
 		yellow_basic_timer.start(yellow_basic_spawn_cooldown)
 		yellow_projectile_timer.start(yellow_projectile_spawn_cooldown)
 		yellow_basic_grunt_timer.start(yellow_basic_grunt_spawn_cooldown)
+		yellow_basic_spawner_timer.start(yellow_basic_spawner_spawn_cooldown)
 		if current_wave <2:
 			yellow_projectile_timer.stop()
-		if current_wave <3:
+		if current_wave <0:
 			yellow_basic_grunt_timer.stop()
+			yellow_basic_spawner_timer.stop()
 	_wave_timer.start(wave_length)
 	$Node2D.hide()
 	if shop_icon1.get_child(0) != null:
@@ -388,3 +392,8 @@ func _on_yellow_projectile_timer_timeout() -> void:
 func _on_yellow_basic_grunt_timer_timeout() -> void:
 	_spawn_enemy(yellow_basic_grunt)
 	yellow_basic_grunt_timer.start(1.4)
+
+
+func _on_yellow_basic_spawner_timer_timeout() -> void:
+	_spawn_enemy(yellow_basic_spawner)
+	yellow_basic_grunt_timer.start(3)

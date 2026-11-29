@@ -49,6 +49,10 @@ func _process(delta: float) -> void:
 	projectile_lifetime = current_weapon.projectile_lifetime
 	weapon_type = current_weapon.weapon_type
 	subclass = current_weapon.subclass
+	if weapon_type == WEAPONTYPE.melee:
+		_sprite.scale.y = 2
+	else:
+		_sprite.scale.y = 1
 	if current_weapon.weapon_type == WEAPONTYPE.ranged:
 		_sprite.offset.x = 3
 		_sprite.offset.y = -1

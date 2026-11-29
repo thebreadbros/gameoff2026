@@ -15,6 +15,10 @@ extends CharacterBody2D
 @onready var _animplayer = $AnimationPlayer
 @onready var pickup_range = $PickupRange
 @onready var money_display = $Label3
+@onready var Exp_Bar = $Camera2D/TextureProgressBar2
+var exp_scale = preload("res://resources/exp_bar.tres")
+var exp = 0.0
+var level = 0
 
 var money = 0
 
@@ -41,9 +45,11 @@ func _ready() -> void:
 	max_health = _class.max_health
 	weapon.current_weapon = _class.starting_weapon
 	current_health = max_health
+	Exp_Bar.value = 0
 func _physics_process(_delta):
 	Global.Player = self
 	_apply_buffs()
+
 	if velocity != Vector2.ZERO:
 		if is_being_knocked_back == true:
 			pass
@@ -55,6 +61,14 @@ func _physics_process(_delta):
 		if _animplayer.current_animation == "walk":
 			_animplayer.stop()
 	round(current_health)
+	exp = Exp_Bar.value
+	if exp == Exp_Bar.max_value:
+		Exp_Bar.value = 0
+		level += 1
+		Exp_Bar.max_value = (exp_scale.sample(level) * 1000)
+		max_health += round(exp_scale.sample(level) * 100)
+		current_health = max_health
+		weapon.damage += round(exp_scale.sample(level) * 100)
 	money_display.text = str(money)
 	wave_display = $"../enemy_spawn"
 	health_bar.max_value = max_health
@@ -141,3 +155,4 @@ func _on_pickup_range_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Pickup"):
 		area.queue_free()
 		money += 1
+		Exp_Bar.value += 1
