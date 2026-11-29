@@ -19,7 +19,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Cache Godot
+        id: godot-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/godot
+          key: godot-editor-${{ runner.os }}-${{ env.GODOT_VERSION }}-stable
+
       - name: Download Godot
+        if: steps.godot-cache.outputs.cache-hit != 'true'
         shell: pwsh
         run: |
           $release = "$env:GODOT_VERSION-stable"
