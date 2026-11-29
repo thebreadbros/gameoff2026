@@ -1,0 +1,71 @@
+name: macOS build
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  export-macos:
+    runs-on: macos-latest
+    env:
+      GODOT_VERSION: 4.6.1
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Godot
+        id: godot-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/godot
+          key: godot-editor-${{ runner.os }}-${{ env.GODOT_VERSION }}-stable
+
+      - name: Download Godot
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: |
+          release="${GODOT_VERSION}-stable"
+          curl --fail --location --retry 3 \
+            "https://github.com/godotengine/godot-builds/releases/download/${release}/Godot_v${release}_macos.universal.zip" \
+            -o "$RUNNER_TEMP/godot.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+
+      - name: Cache export templates
+        id: export-templates-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/godot-templates/templates
+          key: godot-export-templates-${{ runner.os }}-${{ env.GODOT_VERSION }}-stable
+
+      - name: Download export templates
+        if: steps.export-templates-cache.outputs.cache-hit != 'true'
+        run: |
+          release="${GODOT_VERSION}-stable"
+          curl --fail --location --retry 3 \
+            "https://github.com/godotengine/godot-builds/releases/download/${release}/Godot_v${release}_export_templates.tpz" \
+            -o "$RUNNER_TEMP/templates.zip"
+          unzip -q "$RUNNER_TEMP/templates.zip" -d "$RUNNER_TEMP/godot-templates"
+
+      - name: Install export templates
+        run: |
+          template_path="$HOME/Library/Application Support/Godot/export_templates/${GODOT_VERSION}.stable"
+          mkdir -p "$template_path"
+          cp -R "$RUNNER_TEMP/godot-templates/templates/." "$template_path/"
+
+      - name: Import project assets
+        run: '"$RUNNER_TEMP/godot/Godot.app/Contents/MacOS/Godot" --headless --editor --path . --import'
+
+      - name: Export macOS build
+        run: |
+          mkdir -p build/macos
+          "$RUNNER_TEMP/godot/Godot.app/Contents/MacOS/Godot" --headless --path . --export-release "macOS" "$PWD/build/macos/gameoff2026-macos.zip"
+          test -s build/macos/gameoff2026-macos.zip
+          unzip -tq build/macos/gameoff2026-macos.zip
+
+      - name: Upload macOS build
+        uses: actions/upload-artifact@v4
+        with:
+          name: gameoff2026-macos
+          path: build/macos/gameoff2026-macos.zip
+          if-no-files-found: error
