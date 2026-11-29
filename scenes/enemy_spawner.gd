@@ -334,7 +334,7 @@ func _on_texture_button_button_up() -> void:
 		if shop1_item == danis_milk:
 			danis_milk_times_bought +=1
 		shop1_item = soldout.instantiate()
-		shop1_cost = 99999999999999999999
+		shop1_cost = 9999999999999.0
 		shop_icon1.get_child(0).queue_free()
 		shop_icon1.add_child(soldout.instantiate())
 
@@ -349,7 +349,7 @@ func _on_texture_button_3_button_up() -> void:
 		if shop3_item == danis_milk:
 			danis_milk_times_bought +=1
 		shop3_item = soldout.instantiate()
-		shop3_cost = 99999999999999999999
+		shop3_cost = 999999999999.0
 		shop_icon3.get_child(0).queue_free()
 		shop_icon3.add_child(soldout.instantiate())
 

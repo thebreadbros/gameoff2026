@@ -274,6 +274,10 @@ wait_time = 7.0
 
 [node name="YellowBasicTimer" type="Timer" parent="enemy_spawn" unique_id=985378786]
 
+[node name="YellowProjectileTimer" type="Timer" parent="enemy_spawn" unique_id=376416911]
+
+[node name="YellowBasicGruntTimer" type="Timer" parent="enemy_spawn" unique_id=113540271]
+
 [connection signal="button_up" from="CharacterBody2D/menu/TextureButton" to="CharacterBody2D/menu" method="_on_texture_button_button_up"]
 [connection signal="button_up" from="CharacterBody2D/menu/TextureButton2" to="CharacterBody2D/menu" method="_on_texture_button_2_button_up"]
 [connection signal="timeout" from="enemy_spawn/Timer" to="enemy_spawn" method="_on_timer_timeout"]

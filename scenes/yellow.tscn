@@ -8,6 +8,11 @@
 [ext_resource type="Texture2D" uid="uid://blxw5acwqpf1a" path="res://assets/upgrade_ui_place_holder.png" id="6_baa2u"]
 [ext_resource type="Texture2D" uid="uid://b852binqqjeb7" path="res://assets/upgrade_ui_button_place_holder.png" id="7_t46p5"]
 [ext_resource type="PackedScene" uid="uid://ctc7h2hw4gfeg" path="res://scenes/enemies.tscn" id="8_kwlyi"]
+[ext_resource type="Script" uid="uid://cbe6d6ocm0jj7" path="res://scenes/pause_menu.gd" id="9_ymrhm"]
+[ext_resource type="Texture2D" uid="uid://6gngd24pn32d" path="res://assets/ui/button square idle.png" id="10_nkh5t"]
+[ext_resource type="Texture2D" uid="uid://owi3vh7eo03s" path="res://assets/ui/button wide idle.png" id="11_ltld2"]
+[ext_resource type="Texture2D" uid="uid://b6mec2pt0buhg" path="res://assets/ui/button wide clicked.png" id="12_eqlxk"]
+[ext_resource type="Texture2D" uid="uid://cmipiwqwor0v0" path="res://assets/ui/button wide hover.png" id="13_4qfbx"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2lpwq"]
 texture = ExtResource("3_rc4eu")
@@ -62,6 +67,9 @@ texture = ExtResource("3_rc4eu")
 
 [sub_resource type="TileSet" id="TileSet_i7aae"]
 sources/0 = SubResource("TileSetAtlasSource_3t7kr")
+
+[sub_resource type="LabelSettings" id="LabelSettings_354ud"]
+font_size = 75
 
 [node name="yellow" type="Node2D" unique_id=1259124420]
 script = ExtResource("1_02e00")
@@ -224,6 +232,50 @@ wait_time = 7.0
 
 [node name="YellowBasicGruntTimer" type="Timer" parent="enemy_spawn" unique_id=1972899992]
 
+[node name="menu" type="Node2D" parent="." unique_id=2095083124]
+z_index = 4
+scale = Vector2(0.1, 0.1)
+script = ExtResource("9_ymrhm")
+
+[node name="Sprite2D" type="Sprite2D" parent="menu" unique_id=974075220]
+position = Vector2(130, -20)
+scale = Vector2(11.416666, 18.583332)
+texture = ExtResource("10_nkh5t")
+
+[node name="TextureButton" type="TextureButton" parent="menu" unique_id=1933575789]
+z_index = 5
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("11_ltld2")
+texture_pressed = ExtResource("12_eqlxk")
+texture_hover = ExtResource("13_4qfbx")
+
+[node name="Label" type="Label" parent="menu/TextureButton" unique_id=77073226]
+z_index = 9
+layout_mode = 0
+offset_left = 20.0
+offset_right = 339.99997
+offset_bottom = 109.99999
+text = "Resume"
+label_settings = SubResource("LabelSettings_354ud")
+
+[node name="TextureButton2" type="TextureButton" parent="menu" unique_id=115672975]
+offset_top = 330.0
+offset_right = 320.0
+offset_bottom = 450.0
+texture_normal = ExtResource("11_ltld2")
+texture_pressed = ExtResource("12_eqlxk")
+texture_hover = ExtResource("13_4qfbx")
+
+[node name="Label" type="Label" parent="menu/TextureButton2" unique_id=794664471]
+z_index = 9
+layout_mode = 0
+offset_left = 20.0
+offset_right = 339.99997
+offset_bottom = 109.99999
+text = "Quit"
+label_settings = SubResource("LabelSettings_354ud")
+
 [connection signal="timeout" from="enemy_spawn/Timer" to="enemy_spawn" method="_on_timer_timeout"]
 [connection signal="button_up" from="enemy_spawn/Node2D/shop_window/TextureButton" to="enemy_spawn" method="_on_texture_button_button_up"]
 [connection signal="button_up" from="enemy_spawn/Node2D/shop_window2/TextureButton2" to="enemy_spawn" method="_on_texture_button_2_button_up"]
@@ -241,3 +293,5 @@ wait_time = 7.0
 [connection signal="timeout" from="enemy_spawn/YellowBasicTimer" to="enemy_spawn" method="_on_yellow_basic_timer_timeout"]
 [connection signal="timeout" from="enemy_spawn/YellowProjectileTimer" to="enemy_spawn" method="_on_yellow_projectile_timer_timeout"]
 [connection signal="timeout" from="enemy_spawn/YellowBasicGruntTimer" to="enemy_spawn" method="_on_yellow_basic_grunt_timer_timeout"]
+[connection signal="button_up" from="menu/TextureButton" to="menu" method="_on_texture_button_button_up"]
+[connection signal="button_up" from="menu/TextureButton2" to="menu" method="_on_texture_button_2_button_up"]

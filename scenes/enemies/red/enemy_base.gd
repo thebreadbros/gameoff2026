@@ -120,10 +120,12 @@ func _process(delta: float) -> void:
 	if projectiles == true and can_shoot_projectile == true:
 		if projectile_amount == 1:
 			var new_projectile = projectile_scene.instantiate()
-			if new_projectile == projectile_sample.instantiate():
+			if new_projectile.is_in_group("EnemyProjectile"):
 				new_projectile.speed = projectile_speed
 				new_projectile.spawnpos = global_position
 				new_projectile.damage = damage
+			else:
+				new_projectile.global_position = global_position
 			can_shoot_projectile = false
 			projectile_timer.start(projectile_cooldown +  randf_range(0,projectile_cooldown * 3))
 			enemies.add_child(new_projectile)
