@@ -234,6 +234,8 @@ wait_time = 7.0
 
 [node name="YellowBasicSpawnerTimer" type="Timer" parent="enemy_spawn" unique_id=629253167]
 
+[node name="YellowBasicChargerTimer" type="Timer" parent="enemy_spawn" unique_id=480211916]
+
 [node name="menu" type="Node2D" parent="." unique_id=2095083124]
 z_index = 4
 scale = Vector2(0.1, 0.1)
@@ -296,5 +298,6 @@ label_settings = SubResource("LabelSettings_354ud")
 [connection signal="timeout" from="enemy_spawn/YellowProjectileTimer" to="enemy_spawn" method="_on_yellow_projectile_timer_timeout"]
 [connection signal="timeout" from="enemy_spawn/YellowBasicGruntTimer" to="enemy_spawn" method="_on_yellow_basic_grunt_timer_timeout"]
 [connection signal="timeout" from="enemy_spawn/YellowBasicSpawnerTimer" to="enemy_spawn" method="_on_yellow_basic_spawner_timer_timeout"]
+[connection signal="timeout" from="enemy_spawn/YellowBasicChargerTimer" to="enemy_spawn" method="_on_yellow_basic_charger_timer_timeout"]
 [connection signal="button_up" from="menu/TextureButton" to="menu" method="_on_texture_button_button_up"]
 [connection signal="button_up" from="menu/TextureButton2" to="menu" method="_on_texture_button_2_button_up"]

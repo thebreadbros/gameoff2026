@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="enemy_resource" format=3 uid="uid://dblb04tmypyyl"]
+
+[ext_resource type="Script" uid="uid://p0ack8t44dsi" path="res://scripts/enemy_resource.gd" id="1_5n5u1"]
+[ext_resource type="Curve" uid="uid://bhrl4ssebphjh" path="res://resources/difficulty_scaling.tres" id="1_xu4a4"]
+
+[resource]
+script = ExtResource("1_5n5u1")
+_name = "Yellow berserker"
+colour = 2
+type = 1
+max_health = 20
+speed = 1500.0
+special_attack = true
+special_attack_cooldown = 4.0
+defense = 5
+projectile_cooldown = 4.0
+value = 10
+difficulty_scale = ExtResource("1_xu4a4")
+spawn_wave = 4
+metadata/_custom_type_script = "uid://p0ack8t44dsi"
