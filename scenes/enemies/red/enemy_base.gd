@@ -15,6 +15,8 @@ extends CharacterBody2D
 
 var coin = preload("res://scenes/coin.tscn")
 
+var projectile_sample = preload("res://scenes/enemies/enemy_projectile.tscn")
+
 var difficulty_scale:Curve
 
 var player
@@ -118,9 +120,10 @@ func _process(delta: float) -> void:
 	if projectiles == true and can_shoot_projectile == true:
 		if projectile_amount == 1:
 			var new_projectile = projectile_scene.instantiate()
-			new_projectile.speed = projectile_speed
-			new_projectile.spawnpos = global_position
-			new_projectile.damage = damage
+			if new_projectile == projectile_sample.instantiate():
+				new_projectile.speed = projectile_speed
+				new_projectile.spawnpos = global_position
+				new_projectile.damage = damage
 			can_shoot_projectile = false
 			projectile_timer.start(projectile_cooldown +  randf_range(0,projectile_cooldown * 3))
 			enemies.add_child(new_projectile)
@@ -172,7 +175,7 @@ func _process(delta: float) -> void:
 					new_projectile.spawnrot = enemy_stats.proj_4_angle
 				new_projectile.damage = damage
 				can_shoot_projectile = false
-				projectile_timer.start(projectile_cooldown +  randf_range(0,projectile_cooldown * 3))
+				projectile_timer.start(projectile_cooldown +  randf_range(0,projectile_cooldown * 1.2))
 				enemies.add_child(new_projectile)
 			projectiles_spawned = 0
 	if hit == true:

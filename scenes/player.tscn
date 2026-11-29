@@ -182,8 +182,9 @@ offset_left = -204.0
 offset_top = -100.0
 offset_right = -104.0
 offset_bottom = -81.0
+value = 100.0
 nine_patch_stretch = true
-texture_under = ExtResource("7_fjrip")
+texture_progress = ExtResource("7_fjrip")
 
 [node name="Label" type="Label" parent="Camera2D/TextureProgressBar" unique_id=1056723109]
 layout_mode = 0

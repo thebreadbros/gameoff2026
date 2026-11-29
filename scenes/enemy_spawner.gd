@@ -16,6 +16,7 @@ extends Node2D
 
 @onready var yellow_basic_timer = $YellowBasicTimer
 @onready var yellow_projectile_timer = $YellowProjectileTimer
+@onready var yellow_basic_grunt_timer = $YellowBasicGruntTimer
 
 @onready var shop_window1 = $Node2D/shop_window/TextureButton
 @onready var shop_window2 = $Node2D/shop_window2/TextureButton2
@@ -41,6 +42,8 @@ var red_hybrid_grunt_spawn_cooldown = 5.0
 var red_projectile_grunt_spawn_cooldown = 4
 
 var yellow_basic_spawn_cooldown = 1.0
+var yellow_projectile_spawn_cooldown = 2
+var yellow_basic_grunt_spawn_cooldown = 1.4
 
 var current_wave = 1
 var rand_enemy
@@ -59,6 +62,8 @@ var red_projectile_grunt = preload("res://scenes/enemies/red/red_projectile_grun
 
 var yellow_basic = preload("res://resources/yellow_basic.tscn")
 var yellow_projectile = preload("res://resources/yellow_projectile.tscn")
+var yellow_basic_grunt = preload("res://resources/yellow_basic_grunt.tscn")
+var yellow_basic_spawner = preload("res://resources/yellow_spawner.tscn")
 
 var dumbell = preload("res://resources/Dumbell.tscn")
 var sharp_shooter = preload("res://resources/sharp_shooter.tscn")
@@ -122,7 +127,12 @@ func _start_wave(wave: int):
 
 	elif get_parent().colour == "yellow":
 		yellow_basic_timer.start(yellow_basic_spawn_cooldown)
-		yellow_projectile_timer.start(yellow_basic_spawn_cooldown)
+		yellow_projectile_timer.start(yellow_projectile_spawn_cooldown)
+		yellow_basic_grunt_timer.start(yellow_basic_grunt_spawn_cooldown)
+		if current_wave <2:
+			yellow_projectile_timer.stop()
+		if current_wave <3:
+			yellow_basic_grunt_timer.stop()
 	_wave_timer.start(wave_length)
 	$Node2D.hide()
 	if shop_icon1.get_child(0) != null:
@@ -139,6 +149,10 @@ func _stop_wave():
 	red_elite_basic_spawn_cooldown /= 1.2
 	red_elite_projectile_spawn_cooldown /= 1.2
 	red_hybrid_grunt_spawn_cooldown /= 1.2
+	
+	yellow_basic_spawn_cooldown /= 1.2
+	yellow_projectile_spawn_cooldown /=1.2
+	yellow_basic_grunt_spawn_cooldown /=1.2
 
 	Global.Player.current_health = Global.Player.max_health
 
@@ -148,6 +162,12 @@ func _stop_wave():
 	red_basic_elite_timer.stop()
 	red_projectile_elite_timer.stop()
 	red_hybrid_grunt_timer.stop()
+	red_projectile_grunt_timer.stop()
+	
+	yellow_basic_timer.stop()
+	yellow_projectile_timer.stop()
+	yellow_basic_grunt_timer.stop()
+	
 	current_wave += 1
 	upgrade_menu.visible = true
 	wave_length *=1.3
@@ -347,12 +367,12 @@ func _on_texture_button_4_button_up() -> void:
 
 func _on_redhybridgrunt_timer_timeout() -> void:
 	_spawn_enemy(red_hybrid_grunt)
-	red_hybrid_grunt_timer.start(4)
+	red_hybrid_grunt_timer.start(3.9)
 
 
 func _on_redprojectilegrunt_timer_timeout() -> void:
 	_spawn_enemy(red_projectile_grunt)
-	red_projectile_grunt_timer.start(4)
+	red_projectile_grunt_timer.start(4.1)
 
 
 func _on_yellow_basic_timer_timeout() -> void:
@@ -363,3 +383,8 @@ func _on_yellow_basic_timer_timeout() -> void:
 func _on_yellow_projectile_timer_timeout() -> void:
 	_spawn_enemy(yellow_projectile)
 	yellow_projectile_timer.start(3.1)
+
+
+func _on_yellow_basic_grunt_timer_timeout() -> void:
+	_spawn_enemy(yellow_basic_grunt)
+	yellow_basic_grunt_timer.start(1.4)

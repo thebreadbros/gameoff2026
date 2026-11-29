@@ -22,6 +22,9 @@ enum ENEMY_TYPE {BASIC,CHARGER,RUNNER,PASSIVE}
 @export var projectile_amount:int
 @export var projectile_cooldown:float
 @export var projectile_scene:PackedScene
+@export var enemy_spawn:bool
+@export var enemy_spawn_cooldown:float
+@export var enemy_spawn_scene:PackedScene
 @export var value:int
 @export var difficulty_scale:Curve
 @export var spawn_wave:int

@@ -131,6 +131,8 @@ func _apply_buffs():
 		weapon.pierce += temp_upgrade.pierce_buff
 		weapon.cooldown +=temp_upgrade.cooldown_buff
 		speed +=temp_upgrade.speed_buff
+		max_health += temp_upgrade.health_buff
+		current_health = max_health
 			#weapon.projectile_lifetime +=temp_upgrade.projectile_lifetime_buff
 		temp_upgrade.queue_free()
 

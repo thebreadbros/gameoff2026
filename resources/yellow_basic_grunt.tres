@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="enemy_resource" format=3 uid="uid://y3bm1818h4mp"]
+
+[ext_resource type="Script" uid="uid://p0ack8t44dsi" path="res://scripts/enemy_resource.gd" id="1_5r6eu"]
+[ext_resource type="Curve" uid="uid://bhrl4ssebphjh" path="res://resources/difficulty_scaling.tres" id="1_f3y85"]
+
+[resource]
+script = ExtResource("1_5r6eu")
+_name = "Yellow Grunt"
+colour = 2
+max_health = 12
+speed = 1200.0
+damage = 1.0
+defense = 3
+value = 3
+difficulty_scale = ExtResource("1_f3y85")
+spawn_wave = 3
+metadata/_custom_type_script = "uid://p0ack8t44dsi"

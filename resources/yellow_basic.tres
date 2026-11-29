@@ -7,7 +7,7 @@
 script = ExtResource("1_8c5il")
 _name = "Yellow Junior"
 colour = 2
-max_health = 3
+max_health = 6
 speed = 1200.0
 damage = 1.0
 value = 2

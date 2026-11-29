@@ -258,6 +258,8 @@ collision_mask = 4
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D3" unique_id=1261608197]
 shape = SubResource("CircleShape2D_he54w")
 
+[node name="EnemySpawner" type="Timer" parent="." unique_id=1330798762]
+
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="timeout" from="death_timer" to="." method="_on_death_timer_timeout"]
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

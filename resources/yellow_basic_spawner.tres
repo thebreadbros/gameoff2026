@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="enemy_resource" format=3 uid="uid://c1caufbls4hbj"]
+
+[ext_resource type="Curve" uid="uid://bhrl4ssebphjh" path="res://resources/difficulty_scaling.tres" id="1_eyxhx"]
+[ext_resource type="PackedScene" uid="uid://bm3iakh2yesrl" path="res://resources/yellow_basic_grunt.tscn" id="1_nuymu"]
+[ext_resource type="Script" uid="uid://p0ack8t44dsi" path="res://scripts/enemy_resource.gd" id="1_yc8fe"]
+
+[resource]
+script = ExtResource("1_yc8fe")
+_name = "Yellow Commanderer"
+colour = 2
+max_health = 15
+damage = 2.0
+projectiles = true
+projectile_scene = ExtResource("1_nuymu")
+enemy_spawn = true
+enemy_spawn_cooldown = 2.0
+enemy_spawn_scene = ExtResource("1_nuymu")
+difficulty_scale = ExtResource("1_eyxhx")
+metadata/_custom_type_script = "uid://p0ack8t44dsi"

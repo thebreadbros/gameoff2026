@@ -8,7 +8,7 @@
 script = ExtResource("1_8bwy1")
 _name = "red projectile"
 type = 2
-max_health = 15
+max_health = 8
 speed = 1200.0
 damage = 6.0
 defense = 6
