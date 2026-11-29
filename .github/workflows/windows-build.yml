@@ -1,0 +1,73 @@
+name: Windows build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export-windows:
+    runs-on: windows-latest
+    env:
+      GODOT_VERSION: 4.6.1
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download Godot
+        shell: pwsh
+        run: |
+          $release = "$env:GODOT_VERSION-stable"
+          $baseUrl = "https://github.com/godotengine/godot-builds/releases/download/$release"
+          $editorArchive = "$env:RUNNER_TEMP/godot.zip"
+          Invoke-WebRequest "$baseUrl/Godot_v${release}_win64.exe.zip" -OutFile $editorArchive
+          Expand-Archive $editorArchive -DestinationPath "$env:RUNNER_TEMP/godot"
+
+      - name: Cache export templates
+        id: export-templates-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/godot-templates/templates
+          key: godot-export-templates-${{ runner.os }}-${{ env.GODOT_VERSION }}-stable
+
+      - name: Download export templates
+        if: steps.export-templates-cache.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          $release = "$env:GODOT_VERSION-stable"
+          $baseUrl = "https://github.com/godotengine/godot-builds/releases/download/$release"
+          $templatesArchive = "$env:RUNNER_TEMP/templates.zip"
+          Invoke-WebRequest "$baseUrl/Godot_v${release}_export_templates.tpz" -OutFile $templatesArchive
+          Expand-Archive $templatesArchive -DestinationPath "$env:RUNNER_TEMP/godot-templates"
+
+      - name: Install export templates
+        shell: pwsh
+        run: |
+          $templatePath = "$env:APPDATA/Godot/export_templates/$env:GODOT_VERSION.stable"
+          New-Item -ItemType Directory -Force -Path $templatePath | Out-Null
+          Copy-Item "$env:RUNNER_TEMP/godot-templates/templates/*" -Destination $templatePath -Recurse
+
+      - name: Import project assets
+        shell: pwsh
+        run: |
+          & "$env:RUNNER_TEMP/godot/Godot_v$env:GODOT_VERSION-stable_win64_console.exe" --headless --editor --path . --import
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Export Windows build
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path build/windows | Out-Null
+          & "$env:RUNNER_TEMP/godot/Godot_v$env:GODOT_VERSION-stable_win64_console.exe" --headless --path . --export-release "Windows Desktop" build/windows/gameoff2026.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (!(Test-Path build/windows/gameoff2026.exe) -or !(Test-Path build/windows/gameoff2026.pck)) {
+            throw "Windows export is missing its executable or data pack."
+          }
+
+      - name: Upload Windows build
+        uses: actions/upload-artifact@v4
+        with:
+          name: gameoff2026-windows
+          path: build/windows/
+          if-no-files-found: error

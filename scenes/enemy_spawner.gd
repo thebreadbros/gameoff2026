@@ -227,7 +227,7 @@ func _on_texture_button_2_button_up() -> void:
 		if shop3_item == danis_milk:
 			danis_milk_times_bought +=1
 		shop2_item = soldout.instantiate()
-		shop2_cost = 99999999999999999999
+		shop2_cost = 999999999999.0
 		shop_icon2.get_child(0).queue_free()
 		shop_icon2.add_child(soldout.instantiate())
 func _on_red_basic_timer_timeout() -> void:
