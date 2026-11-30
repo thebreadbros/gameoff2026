@@ -158,7 +158,7 @@ _data = {
 radius = 5.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_smehm"]
-radius = 27.018513
+radius = 1.0
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1893463468 groups=["player"]]
 collision_layer = 32773
@@ -229,7 +229,7 @@ script = ExtResource("3_sweqy")
 scale = Vector2(0.25, 0.25)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="pivot/CharacterBody2D/Area2D" unique_id=1259365196]
-position = Vector2(1.1920929e-07, -19)
+position = Vector2(0, -7)
 shape = SubResource("CapsuleShape2D_3v2ag")
 disabled = true
 
@@ -276,11 +276,12 @@ autoplay = true
 
 [node name="PickupRange" type="Area2D" parent="." unique_id=970122570 groups=["player"]]
 visible = false
+scale = Vector2(30, 30)
 collision_layer = 32768
 collision_mask = 32768
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PickupRange" unique_id=103712506]
-position = Vector2(0, 9)
+position = Vector2(0, 0.3)
 shape = SubResource("CircleShape2D_smehm")
 
 [node name="Label3" type="Label" parent="." unique_id=1571662586]

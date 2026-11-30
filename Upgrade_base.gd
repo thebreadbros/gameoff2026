@@ -2,6 +2,7 @@ extends Node2D
 @export var _sprite:Sprite2D
 @export var upgrade:Upgrade_Resource
 var _texture:Texture2D
+var pickup_reach_buff:float
 var pierce_buff:int
 var damage_buff:int
 var cooldown_buff:float
@@ -13,6 +14,8 @@ var cost:int
 # Called when the node enters the scene tree for the first time.
 func _enter_tree()-> void:
 	_texture = upgrade.texture
+	pickup_reach_buff = upgrade.pickup_reach_buff
+	pierce_buff = upgrade.pierce_buff
 	damage_buff = upgrade.damage_buff
 	speed_buff = upgrade.speed_buff
 	projectile_amount_buff = upgrade.speed_buff

@@ -55,6 +55,7 @@ var rand_enemy
 var dumbell_times_bought = 1
 var sharpshooter_times_bought = 1
 var danis_milk_times_bought = 1
+var extendo_grabber_times_bought = 1
 
 var red_basic = preload("res://scenes/enemies/red/red_basic_enemy.tscn")
 var red_basic_projectile = preload("res://scenes/enemies/red/red_projectile_enemy.tscn")
@@ -73,6 +74,7 @@ var yellow_basic_charger = preload("res://resources/Yellow_basic_charger.tscn")
 var dumbell = preload("res://resources/Dumbell.tscn")
 var sharp_shooter = preload("res://resources/sharp_shooter.tscn")
 var danis_milk = preload("res://resources/dani's_milk.tscn")
+var extendo_grabber = preload("res://resources/extendo-grabber.tscn")
 
 var soldout = preload("res://resources/soldout.tscn")
 
@@ -269,7 +271,7 @@ func _open_shop():
 		shop_icon1.get_child(0).queue_free()
 		shop_icon2.get_child(0).queue_free()
 		shop_icon3.get_child(0).queue_free()
-	var rand_upgrade1 = randi_range(1,3)
+	var rand_upgrade1 = randi_range(1,4)
 	if rand_upgrade1 == 1:
 		shop_icon1.add_child(dumbell.instantiate())
 		shop1_item = dumbell
@@ -291,7 +293,14 @@ func _open_shop():
 		shop1_cost *= (danis_milk_times_bought * 0.3)
 		round(shop1_cost)
 		shop_label1.text = str(shop1_cost)
-	var rand_upgrade2 = randi_range(1,3)
+	if rand_upgrade1 == 4:
+		shop_icon1.add_child(extendo_grabber.instantiate())
+		shop1_item = extendo_grabber
+		shop1_cost = 10
+		shop1_cost *= (extendo_grabber_times_bought * 0.3)
+		round(shop1_cost)
+		shop_label1.text = str(shop1_cost)
+	var rand_upgrade2 = randi_range(1,4)
 	if rand_upgrade2 == 1:
 		shop_icon2.add_child(dumbell.instantiate())
 		shop2_item = dumbell
@@ -311,6 +320,13 @@ func _open_shop():
 		shop2_item = danis_milk
 		shop2_cost = 15
 		shop2_cost *= (danis_milk_times_bought * 0.3)
+		round(shop2_cost)
+		shop_label2.text = str(shop2_cost)
+	if rand_upgrade2 == 4:
+		shop_icon2.add_child(extendo_grabber.instantiate())
+		shop2_item = extendo_grabber
+		shop2_cost = 10
+		shop2_cost *= (extendo_grabber_times_bought * 0.3)
 		round(shop2_cost)
 		shop_label2.text = str(shop2_cost)
 	var rand_upgrade3 = randi_range(1,3)
@@ -333,6 +349,13 @@ func _open_shop():
 		shop3_item = danis_milk
 		shop3_cost = 10
 		shop3_cost *= (danis_milk_times_bought * 0.3)
+		round(shop3_cost)
+		shop_label3.text = str(shop3_cost)
+	if rand_upgrade3 == 4:
+		shop_icon3.add_child(extendo_grabber.instantiate())
+		shop3_item = extendo_grabber
+		shop3_cost = 10
+		shop3_cost *= (extendo_grabber_times_bought * 0.3)
 		round(shop3_cost)
 		shop_label3.text = str(shop3_cost)
 

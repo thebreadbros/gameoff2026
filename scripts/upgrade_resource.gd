@@ -1,6 +1,7 @@
 extends Resource
 class_name Upgrade_Resource
 @export var texture:CompressedTexture2D
+@export var pickup_reach_buff:int
 @export var pierce_buff:int
 @export var damage_buff:int
 @export var cooldown_buff:float

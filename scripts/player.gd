@@ -2,6 +2,7 @@ extends CharacterBody2D
 @export var max_health:float
 @export var speed :float
 @export var dash_speed:float
+@onready var _sprite = $Sprite2D
 @onready var hand = $pivot/CharacterBody2D
 @onready var weapon = $pivot/CharacterBody2D/Area2D
 @onready var _weapon_sprite = $pivot/CharacterBody2D/Area2D/Sprite2D
@@ -28,6 +29,8 @@ var projectile_scene:PackedScene
 
 var direction
 
+var pickup_reach = 30
+
 var current_health = 1
 
 var can_dash = true
@@ -46,6 +49,9 @@ func _ready() -> void:
 	weapon.current_weapon = _class.starting_weapon
 	current_health = max_health
 	Exp_Bar.value = 0
+	_sprite.texture = _class._texture
+	pickup_range.scale.x = pickup_reach
+	pickup_range.scale.y = pickup_reach
 func _physics_process(_delta):
 	Global.Player = self
 	_apply_buffs()
@@ -146,6 +152,8 @@ func _apply_buffs():
 		weapon.cooldown +=temp_upgrade.cooldown_buff
 		speed +=temp_upgrade.speed_buff
 		max_health += temp_upgrade.health_buff
+		pickup_range.scale.x += temp_upgrade.pickup_reach_buff
+		pickup_range.scale.y += temp_upgrade.pickup_reach_buff
 		current_health = max_health
 			#weapon.projectile_lifetime +=temp_upgrade.projectile_lifetime_buff
 		temp_upgrade.queue_free()
