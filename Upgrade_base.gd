@@ -13,7 +13,7 @@ var health_buff:int
 var cost:int
 # Called when the node enters the scene tree for the first time.
 func _enter_tree()-> void:
-	_texture = upgrade.texture
+	#_texture = upgrade.texture
 	pickup_reach_buff = upgrade.pickup_reach_buff
 	pierce_buff = upgrade.pierce_buff
 	damage_buff = upgrade.damage_buff

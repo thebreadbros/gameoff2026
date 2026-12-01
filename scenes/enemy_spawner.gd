@@ -19,6 +19,8 @@ extends Node2D
 @onready var yellow_basic_grunt_timer = $YellowBasicGruntTimer
 @onready var yellow_basic_spawner_timer = $YellowBasicSpawnerTimer
 @onready var yellow_basic_charger_timer = $YellowBasicChargerTimer
+@onready var yellow_elite_charger_timer = $YellowEliteChargerTimer
+@onready var yellow_boss_timer = $YellowBOSSTimer
 
 @onready var shop_window1 = $Node2D/shop_window/TextureButton
 @onready var shop_window2 = $Node2D/shop_window2/TextureButton2
@@ -35,6 +37,8 @@ extends Node2D
 var reusable_enemies_scene = preload("res://scenes/enemies.tscn")
 var wave_length = 10
 
+var has_spawned_boss = false
+
 var red_basic_spawn_cooldown = 1.0
 var red_basic_projectile_spawn_cooldown = 2.0
 var red_basic_charger_spawn_cooldown = 3.0
@@ -48,6 +52,7 @@ var yellow_projectile_spawn_cooldown = 2
 var yellow_basic_grunt_spawn_cooldown = 1.4
 var yellow_basic_spawner_spawn_cooldown = 4
 var yellow_basic_charger_spawn_cooldown = 3.5
+var yellow_elite_charger_spawn_cooldown = 5
 
 var current_wave = 1
 var rand_enemy
@@ -56,6 +61,8 @@ var dumbell_times_bought = 1
 var sharpshooter_times_bought = 1
 var danis_milk_times_bought = 1
 var extendo_grabber_times_bought = 1
+var boots_times_bought = 1
+var efficiency_times_bought = 1
 
 var red_basic = preload("res://scenes/enemies/red/red_basic_enemy.tscn")
 var red_basic_projectile = preload("res://scenes/enemies/red/red_projectile_enemy.tscn")
@@ -70,11 +77,14 @@ var yellow_projectile = preload("res://resources/yellow_projectile.tscn")
 var yellow_basic_grunt = preload("res://resources/yellow_basic_grunt.tscn")
 var yellow_basic_spawner = preload("res://resources/yellow_spawner.tscn")
 var yellow_basic_charger = preload("res://resources/Yellow_basic_charger.tscn")
+var yellow_elite_charger = preload("res://resources/Yellow_elite_charger.tscn")
 
 var dumbell = preload("res://resources/Dumbell.tscn")
 var sharp_shooter = preload("res://resources/sharp_shooter.tscn")
 var danis_milk = preload("res://resources/dani's_milk.tscn")
 var extendo_grabber = preload("res://resources/extendo-grabber.tscn")
+var boots = preload("res://resources/boots.tscn")
+var efficiency = preload("res://resources/efficiency.tscn")
 
 var soldout = preload("res://resources/soldout.tscn")
 
@@ -85,11 +95,14 @@ var shop1_cost
 var shop2_cost
 var shop3_cost
 var reroll_cost = 1
+
+
+
+var can_spawn_boss = true
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	current_wave = 1
 	_start_wave(current_wave)
-
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -110,6 +123,8 @@ func _start_wave(wave: int):
 	if current_wave == 11:
 		if get_parent().colour == "red":
 			get_tree().change_scene_to_file("res://scenes/classes/yellow.tscn")
+		else:
+			get_tree().change_scene_to_file("res://scenes/title_screen.tscn")
 	if current_wave != 0 and current_wave != 1:
 		Global.Player.current_health = Global.Player.max_health
 	if get_parent().colour == "red":
@@ -132,6 +147,7 @@ func _start_wave(wave: int):
 			red_projectile_grunt_timer.stop()
 
 
+
 	elif get_parent().colour == "yellow":
 		yellow_basic_timer.start(yellow_basic_spawn_cooldown)
 		yellow_projectile_timer.start(yellow_projectile_spawn_cooldown)
@@ -145,6 +161,11 @@ func _start_wave(wave: int):
 			yellow_basic_spawner_timer.stop()
 		if current_wave < 4:
 			yellow_basic_charger_timer.stop()
+		if current_wave < 6:
+			yellow_elite_charger_timer.stop()
+		if can_spawn_boss == true and current_wave == 2:
+			can_spawn_boss = false
+			yellow_boss_timer.start()
 	_wave_timer.start(wave_length)
 	$Node2D.hide()
 	if shop_icon1.get_child(0) != null:
@@ -167,22 +188,25 @@ func _stop_wave():
 	yellow_basic_grunt_spawn_cooldown /=1.2
 	yellow_basic_spawner_spawn_cooldown/=1.2
 	yellow_basic_charger_spawn_cooldown/=1.2
+	yellow_elite_charger_spawn_cooldown/=1.2
 
 	Global.Player.current_health = Global.Player.max_health
-
-	red_basic_timer.stop()
-	red_projectile_timer.stop()
-	red_charger_timer.stop()
-	red_basic_elite_timer.stop()
-	red_projectile_elite_timer.stop()
-	red_hybrid_grunt_timer.stop()
-	red_projectile_grunt_timer.stop()
+	if get_parent().colour == "red":
+		red_basic_timer.stop()
+		red_projectile_timer.stop()
+		red_charger_timer.stop()
+		red_basic_elite_timer.stop()
+		red_projectile_elite_timer.stop()
+		red_hybrid_grunt_timer.stop()
+		red_projectile_grunt_timer.stop()
+	elif get_parent().colour == "yellow":
+		yellow_basic_timer.stop()
+		yellow_projectile_timer.stop()
+		yellow_basic_grunt_timer.stop()
+		yellow_basic_spawner_timer.stop()
+		yellow_basic_charger_timer.stop()
+		yellow_elite_charger_timer.stop()
 	
-	yellow_basic_timer.stop()
-	yellow_projectile_timer.stop()
-	yellow_basic_grunt_timer.stop()
-	yellow_basic_spawner_timer.stop()
-	yellow_basic_charger_timer.stop()
 	
 	current_wave += 1
 	upgrade_menu.visible = true
@@ -240,8 +264,14 @@ func _on_texture_button_2_button_up() -> void:
 			dumbell_times_bought +=1
 		if shop2_item == sharp_shooter:
 			sharpshooter_times_bought +=1
-		if shop3_item == danis_milk:
+		if shop2_item == danis_milk:
 			danis_milk_times_bought +=1
+		if shop2_item == extendo_grabber:
+			extendo_grabber_times_bought +=1
+		if shop2_item == boots:
+			boots_times_bought +=1
+		if shop2_item == efficiency:
+			efficiency_times_bought +=1
 		shop2_item = soldout.instantiate()
 		shop2_cost = 999999999999.0
 		shop_icon2.get_child(0).queue_free()
@@ -271,18 +301,18 @@ func _open_shop():
 		shop_icon1.get_child(0).queue_free()
 		shop_icon2.get_child(0).queue_free()
 		shop_icon3.get_child(0).queue_free()
-	var rand_upgrade1 = randi_range(1,4)
+	var rand_upgrade1 = randi_range(1,6)
 	if rand_upgrade1 == 1:
 		shop_icon1.add_child(dumbell.instantiate())
 		shop1_item = dumbell
-		shop1_cost = 20
+		shop1_cost = 10
 		shop1_cost *= (dumbell_times_bought * 0.3)
 		round(shop1_cost)
 		shop_label1.text = str(shop1_cost)
 	if rand_upgrade1 == 2:
 		shop_icon1.add_child(sharp_shooter.instantiate())
 		shop1_item = sharp_shooter
-		shop1_cost = 15
+		shop1_cost = 10
 		shop1_cost *= (sharpshooter_times_bought * 0.3)
 		round(shop1_cost)
 		shop_label1.text = str(shop1_cost)
@@ -300,25 +330,39 @@ func _open_shop():
 		shop1_cost *= (extendo_grabber_times_bought * 0.3)
 		round(shop1_cost)
 		shop_label1.text = str(shop1_cost)
-	var rand_upgrade2 = randi_range(1,4)
+	if rand_upgrade1 == 5:
+		shop_icon1.add_child(boots.instantiate())
+		shop1_item = boots
+		shop1_cost = 10
+		shop1_cost *= (boots_times_bought * 0.3)
+		round(shop1_cost)
+		shop_label1.text = str(shop1_cost)
+	if rand_upgrade1 == 6:
+		shop_icon1.add_child(efficiency.instantiate())
+		shop1_item = efficiency
+		shop1_cost = 10
+		shop1_cost *= (efficiency * 0.3)
+		round(shop1_cost)
+		shop_label1.text = str(shop1_cost)
+	var rand_upgrade2 = randi_range(1,5)
 	if rand_upgrade2 == 1:
 		shop_icon2.add_child(dumbell.instantiate())
 		shop2_item = dumbell
-		shop2_cost = 20
+		shop2_cost = 10
 		shop2_cost *= (dumbell_times_bought * 0.3)
 		round(shop2_cost)
 		shop_label2.text = str(shop2_cost)
 	if rand_upgrade2 == 2:
 		shop_icon2.add_child(sharp_shooter.instantiate())
 		shop2_item = sharp_shooter
-		shop2_cost = 15
+		shop2_cost = 10
 		shop2_cost *= (sharpshooter_times_bought * 0.3)
 		round(shop2_cost)
 		shop_label2.text = str(shop2_cost)
 	if rand_upgrade2 == 3:
 		shop_icon2.add_child(danis_milk.instantiate())
 		shop2_item = danis_milk
-		shop2_cost = 15
+		shop2_cost = 10
 		shop2_cost *= (danis_milk_times_bought * 0.3)
 		round(shop2_cost)
 		shop_label2.text = str(shop2_cost)
@@ -329,18 +373,32 @@ func _open_shop():
 		shop2_cost *= (extendo_grabber_times_bought * 0.3)
 		round(shop2_cost)
 		shop_label2.text = str(shop2_cost)
-	var rand_upgrade3 = randi_range(1,3)
+	if rand_upgrade2 == 5:
+		shop_icon2.add_child(boots.instantiate())
+		shop1_item = boots
+		shop2_cost = 10
+		shop2_cost *= (boots_times_bought * 0.3)
+		round(shop2_cost)
+		shop_label2.text = str(shop2_cost)
+	if rand_upgrade2 == 6:
+		shop_icon2.add_child(efficiency.instantiate())
+		shop2_item = efficiency
+		shop2_cost = 10
+		shop2_cost *= (efficiency * 0.3)
+		round(shop2_cost)
+		shop_label2.text = str(shop2_cost)
+	var rand_upgrade3 = randi_range(1,5)
 	if rand_upgrade3 == 1:
 		shop_icon3.add_child(dumbell.instantiate())
 		shop3_item = dumbell
-		shop3_cost = 20
+		shop3_cost = 10
 		shop3_cost *= (dumbell_times_bought * 0.3)
 		round(shop3_cost)
 		shop_label3.text = str(shop3_cost)
 	if rand_upgrade3 == 2:
 		shop_icon3.add_child(sharp_shooter.instantiate())
 		shop3_item = sharp_shooter
-		shop3_cost = 15
+		shop3_cost = 10
 		shop3_cost *= (sharpshooter_times_bought * 0.3)
 		round(shop3_cost)
 		shop_label3.text = str(shop3_cost)
@@ -358,6 +416,20 @@ func _open_shop():
 		shop3_cost *= (extendo_grabber_times_bought * 0.3)
 		round(shop3_cost)
 		shop_label3.text = str(shop3_cost)
+	if rand_upgrade3 == 5:
+		shop_icon3.add_child(boots.instantiate())
+		shop3_item = boots
+		shop3_cost = 10
+		shop3_cost *= (boots_times_bought * 0.3)
+		round(shop3_cost)
+		shop_label3.text = str(shop3_cost)
+	if rand_upgrade3 == 6:
+		shop_icon3.add_child(efficiency.instantiate())
+		shop3_item = efficiency
+		shop3_cost = 10
+		shop3_cost *= (efficiency * 0.3)
+		round(shop3_cost)
+		shop_label3.text = str(shop3_cost)
 
 
 func _on_texture_button_button_up() -> void:
@@ -370,6 +442,10 @@ func _on_texture_button_button_up() -> void:
 			sharpshooter_times_bought +=1
 		if shop1_item == danis_milk:
 			danis_milk_times_bought +=1
+		if shop1_item == boots:
+			boots_times_bought +=1
+		if shop1_item == efficiency:
+			efficiency_times_bought +=1
 		shop1_item = soldout.instantiate()
 		shop1_cost = 9999999999999.0
 		shop_icon1.get_child(0).queue_free()
@@ -385,6 +461,12 @@ func _on_texture_button_3_button_up() -> void:
 			sharpshooter_times_bought +=1
 		if shop3_item == danis_milk:
 			danis_milk_times_bought +=1
+		if shop3_item == extendo_grabber:
+			extendo_grabber_times_bought +=1
+		if shop3_item == boots:
+			boots_times_bought +=1
+		if shop3_item == efficiency:
+			efficiency_times_bought +=1
 		shop3_item = soldout.instantiate()
 		shop3_cost = 999999999999.0
 		shop_icon3.get_child(0).queue_free()
@@ -433,5 +515,10 @@ func _on_yellow_basic_spawner_timer_timeout() -> void:
 
 
 func _on_yellow_basic_charger_timer_timeout() -> void:
+	_spawn_enemy(yellow_basic_charger)
+	yellow_basic_charger_timer.start(3)
+
+
+func _on_yellow_elite_charger_timer_timeout() -> void:
 	_spawn_enemy(yellow_basic_charger)
 	yellow_basic_charger_timer.start(3)

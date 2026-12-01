@@ -190,7 +190,7 @@ _data = {
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_238jt"]
-radius = 22.0
+radius = 33.01515
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mw4ug"]
 radius = 7.071068

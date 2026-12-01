@@ -92,6 +92,11 @@ func _ready() -> void:
 		damage = 1
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if speed != 0:
+		if Global.Player.global_position < global_position:
+			$Sprite2D.flip_h = true
+		else:
+			$Sprite2D.flip_h = false
 	if type == ENEMY_TYPE.BASIC:
 		if is_being_knocked_back == false:
 			dir = global_position.direction_to(Global.Player.global_position)
@@ -109,6 +114,9 @@ func _process(delta: float) -> void:
 			if is_using_special_attack == false:
 				dir = global_position.direction_to(Global.Player.global_position)
 				velocity = dir* speed * delta
+
+
+
 	if type == ENEMY_TYPE.RUNNER:
 		if is_being_knocked_back == false:
 			if is_in_player_range == false:
@@ -246,7 +254,7 @@ func _on_area_2d_2_body_entered(body: Node2D) -> void:
 func _on_special_attack_timer_timeout() -> void:
 	can_use_special_attack = false
 	is_using_special_attack = false
-	special_attack_cooldown_timer.start(special_attack_cooldown + randf_range(0,3))
+	special_attack_cooldown_timer.start(special_attack_cooldown * randf_range(2,3))
 	
 
 

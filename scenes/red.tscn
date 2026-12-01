@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://dlklafbxhxnyy" path="res://scenes/enemy_spawner.gd" id="9_mous1"]
 [ext_resource type="Texture2D" uid="uid://blxw5acwqpf1a" path="res://assets/upgrade_ui_place_holder.png" id="10_5ktt4"]
 [ext_resource type="Texture2D" uid="uid://b852binqqjeb7" path="res://assets/upgrade_ui_button_place_holder.png" id="11_6rsqc"]
+[ext_resource type="AudioStream" uid="uid://i6g0ncy4juhv" path="res://The looping man.wav" id="14_32ip1"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_5ktt4"]
 font_size = 75
@@ -277,6 +278,12 @@ wait_time = 7.0
 [node name="YellowProjectileTimer" type="Timer" parent="enemy_spawn" unique_id=376416911]
 
 [node name="YellowBasicGruntTimer" type="Timer" parent="enemy_spawn" unique_id=113540271]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1895337814]
+stream = ExtResource("14_32ip1")
+volume_db = -10.0
+autoplay = true
+stream_paused = true
 
 [connection signal="button_up" from="CharacterBody2D/menu/TextureButton" to="CharacterBody2D/menu" method="_on_texture_button_button_up"]
 [connection signal="button_up" from="CharacterBody2D/menu/TextureButton2" to="CharacterBody2D/menu" method="_on_texture_button_2_button_up"]

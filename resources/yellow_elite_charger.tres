@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="enemy_resource" format=3 uid="uid://c3wmeskd416vu"]
+
+[ext_resource type="Script" uid="uid://p0ack8t44dsi" path="res://scripts/enemy_resource.gd" id="1_d4f1e"]
+
+[resource]
+script = ExtResource("1_d4f1e")
+_name = "Yellow General"
+colour = 2
+type = 1
+max_health = 30
+speed = 1200.0
+damage = 5.0
+special_attack = true
+special_attack_cooldown = 4.0
+defense = 6
+enemy_spawn_cooldown = 8.0
+value = 10
+spawn_wave = 7
+metadata/_custom_type_script = "uid://p0ack8t44dsi"

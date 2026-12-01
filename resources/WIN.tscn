@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://dl4xe4vq3oedq"]
+
+[ext_resource type="Script" uid="uid://bkhjqvajuitp6" path="res://resources/win.gd" id="1_ehcdj"]
+[ext_resource type="Texture2D" uid="uid://owi3vh7eo03s" path="res://assets/ui/button wide idle.png" id="2_i4qgp"]
+[ext_resource type="Texture2D" uid="uid://b6mec2pt0buhg" path="res://assets/ui/button wide clicked.png" id="3_oibiq"]
+[ext_resource type="Texture2D" uid="uid://cmipiwqwor0v0" path="res://assets/ui/button wide hover.png" id="4_gm1h2"]
+
+[node name="Node2D" type="Node2D" unique_id=1137608704]
+script = ExtResource("1_ehcdj")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=561711957]
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=648157148]
+offset_left = -462.0
+offset_top = 143.0
+offset_right = -142.0
+offset_bottom = 263.0
+texture_normal = ExtResource("2_i4qgp")
+texture_pressed = ExtResource("3_oibiq")
+texture_hover = ExtResource("4_gm1h2")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1082559849]
+scale = Vector2(10, 10)
+
+[node name="Label" type="Label" parent="Node2D" unique_id=1189072428]
+offset_left = -37.1
+offset_top = -11.300001
+offset_right = 38.9
+offset_bottom = 11.699999
+text = "YOU WIN!"
+
+[node name="Node2D2" type="Node2D" parent="." unique_id=793338211]
+scale = Vector2(3, 3)
+
+[node name="Label2" type="Label" parent="Node2D2" unique_id=1705489574]
+offset_left = -142.0
+offset_top = 55.333336
+offset_right = -55.0
+offset_bottom = 78.333336
+text = "Play Again?"
+
+[node name="Label3" type="Label" parent="Node2D2" unique_id=1305505306]
+z_index = 1
+offset_left = 53.0
+offset_top = 55.000004
+offset_right = 140.0
+offset_bottom = 78.0
+text = "Title Screen"
+
+[node name="TextureButton2" type="TextureButton" parent="." unique_id=1831811448]
+offset_left = 132.0
+offset_top = 142.0
+offset_right = 452.0
+offset_bottom = 262.0
+texture_normal = ExtResource("2_i4qgp")
+texture_pressed = ExtResource("3_oibiq")
+texture_hover = ExtResource("4_gm1h2")
+
+[connection signal="button_up" from="TextureButton" to="." method="_on_texture_button_button_up"]
+[connection signal="button_up" from="TextureButton2" to="." method="_on_texture_button_2_button_up"]

@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://owi3vh7eo03s" path="res://assets/ui/button wide idle.png" id="11_ltld2"]
 [ext_resource type="Texture2D" uid="uid://b6mec2pt0buhg" path="res://assets/ui/button wide clicked.png" id="12_eqlxk"]
 [ext_resource type="Texture2D" uid="uid://cmipiwqwor0v0" path="res://assets/ui/button wide hover.png" id="13_4qfbx"]
+[ext_resource type="AudioStream" uid="uid://i6g0ncy4juhv" path="res://The looping man.wav" id="14_nkh5t"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2lpwq"]
 texture = ExtResource("3_rc4eu")
@@ -236,6 +237,10 @@ wait_time = 7.0
 
 [node name="YellowBasicChargerTimer" type="Timer" parent="enemy_spawn" unique_id=480211916]
 
+[node name="YellowEliteChargerTimer" type="Timer" parent="enemy_spawn" unique_id=1447756072]
+
+[node name="YellowBOSSTimer" type="Timer" parent="enemy_spawn" unique_id=740351982]
+
 [node name="menu" type="Node2D" parent="." unique_id=2095083124]
 z_index = 4
 scale = Vector2(0.1, 0.1)
@@ -280,6 +285,11 @@ offset_bottom = 109.99999
 text = "Quit"
 label_settings = SubResource("LabelSettings_354ud")
 
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1298415362]
+stream = ExtResource("14_nkh5t")
+volume_db = -10.0
+autoplay = true
+
 [connection signal="timeout" from="enemy_spawn/Timer" to="enemy_spawn" method="_on_timer_timeout"]
 [connection signal="button_up" from="enemy_spawn/Node2D/shop_window/TextureButton" to="enemy_spawn" method="_on_texture_button_button_up"]
 [connection signal="button_up" from="enemy_spawn/Node2D/shop_window2/TextureButton2" to="enemy_spawn" method="_on_texture_button_2_button_up"]
@@ -299,5 +309,7 @@ label_settings = SubResource("LabelSettings_354ud")
 [connection signal="timeout" from="enemy_spawn/YellowBasicGruntTimer" to="enemy_spawn" method="_on_yellow_basic_grunt_timer_timeout"]
 [connection signal="timeout" from="enemy_spawn/YellowBasicSpawnerTimer" to="enemy_spawn" method="_on_yellow_basic_spawner_timer_timeout"]
 [connection signal="timeout" from="enemy_spawn/YellowBasicChargerTimer" to="enemy_spawn" method="_on_yellow_basic_charger_timer_timeout"]
+[connection signal="timeout" from="enemy_spawn/YellowEliteChargerTimer" to="enemy_spawn" method="_on_yellow_elite_charger_timer_timeout"]
+[connection signal="timeout" from="enemy_spawn/YellowBOSSTimer" to="enemy_spawn" method="_on_yellow_boss_timer_timeout"]
 [connection signal="button_up" from="menu/TextureButton" to="menu" method="_on_texture_button_button_up"]
 [connection signal="button_up" from="menu/TextureButton2" to="menu" method="_on_texture_button_2_button_up"]

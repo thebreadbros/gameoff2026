@@ -50,7 +50,7 @@ func _process(delta: float) -> void:
 	weapon_type = current_weapon.weapon_type
 	subclass = current_weapon.subclass
 	if weapon_type == WEAPONTYPE.melee:
-		_sprite.scale.y = 2
+		_sprite.scale.y = 1.5
 	else:
 		_sprite.scale.y = 1
 	if current_weapon.weapon_type == WEAPONTYPE.ranged:

@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dptevym51gi8i" path="res://assets/classes/eddy_class.png" id="4_omvqn"]
 [ext_resource type="Texture2D" uid="uid://c7ld1d5386fmu" path="res://assets/ui/button square hover.png" id="4_rapg1"]
 [ext_resource type="Texture2D" uid="uid://5oyp2b4c43sy" path="res://assets/classes/michael_class.png" id="8_rapg1"]
+[ext_resource type="AudioStream" uid="uid://dxjehhx8y8ui4" path="res://Peaceful beat.wav" id="9_6dq7k"]
 
 [node name="class_select" type="Node2D" unique_id=1340962242]
 script = ExtResource("1_1srkw")
@@ -68,6 +69,21 @@ stretch_mode = 0
 position = Vector2(60.000004, 60.000015)
 scale = Vector2(5, 5)
 texture = ExtResource("8_rapg1")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1426189037]
+scale = Vector2(8, 8)
+
+[node name="Label" type="Label" parent="Node2D" unique_id=394715503]
+offset_left = -70.0
+offset_top = -43.75
+offset_right = 68.0
+offset_bottom = -20.75
+text = "Choose your class"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=93837730]
+stream = ExtResource("9_6dq7k")
+volume_db = -10.0
+autoplay = true
 
 [connection signal="button_up" from="Container/TextureButton" to="." method="_on_texture_button_button_up"]
 [connection signal="button_up" from="Container/TextureButton2" to="." method="_on_texture_button_2_button_up"]
