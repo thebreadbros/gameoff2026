@@ -120,11 +120,6 @@ func _on_wave_timer_timeout() -> void:
 
 
 func _start_wave(wave: int):
-	if current_wave == 11:
-		if get_parent().colour == "red":
-			get_tree().change_scene_to_file("res://scenes/classes/yellow.tscn")
-		else:
-			get_tree().change_scene_to_file("res://scenes/title_screen.tscn")
 	if current_wave != 0 and current_wave != 1:
 		Global.Player.current_health = Global.Player.max_health
 	if get_parent().colour == "red":
@@ -145,6 +140,8 @@ func _start_wave(wave: int):
 		red_projectile_grunt_timer.start(red_projectile_grunt_spawn_cooldown)
 		if current_wave < 4:
 			red_projectile_grunt_timer.stop()
+		if current_wave > 1:
+			get_tree().change_scene_to_file("res://scenes/classes/yellow.tscn")
 
 
 
@@ -166,6 +163,8 @@ func _start_wave(wave: int):
 		if can_spawn_boss == true and current_wave == 2:
 			can_spawn_boss = false
 			yellow_boss_timer.start()
+		if current_wave >1:
+			get_tree().change_scene_to_file("res://scenes/title_screen.tscn")
 	_wave_timer.start(wave_length)
 	$Node2D.hide()
 	if shop_icon1.get_child(0) != null:
@@ -341,7 +340,7 @@ func _open_shop():
 		shop_icon1.add_child(efficiency.instantiate())
 		shop1_item = efficiency
 		shop1_cost = 10
-		shop1_cost *= (efficiency * 0.3)
+		shop1_cost *= (efficiency_times_bought * 0.3)
 		round(shop1_cost)
 		shop_label1.text = str(shop1_cost)
 	var rand_upgrade2 = randi_range(1,5)
@@ -375,7 +374,7 @@ func _open_shop():
 		shop_label2.text = str(shop2_cost)
 	if rand_upgrade2 == 5:
 		shop_icon2.add_child(boots.instantiate())
-		shop1_item = boots
+		shop2_item = boots
 		shop2_cost = 10
 		shop2_cost *= (boots_times_bought * 0.3)
 		round(shop2_cost)
@@ -384,7 +383,7 @@ func _open_shop():
 		shop_icon2.add_child(efficiency.instantiate())
 		shop2_item = efficiency
 		shop2_cost = 10
-		shop2_cost *= (efficiency * 0.3)
+		shop2_cost *= (efficiency_times_bought * 0.3)
 		round(shop2_cost)
 		shop_label2.text = str(shop2_cost)
 	var rand_upgrade3 = randi_range(1,5)
@@ -427,7 +426,7 @@ func _open_shop():
 		shop_icon3.add_child(efficiency.instantiate())
 		shop3_item = efficiency
 		shop3_cost = 10
-		shop3_cost *= (efficiency * 0.3)
+		shop3_cost *= (efficiency_times_bought * 0.3)
 		round(shop3_cost)
 		shop_label3.text = str(shop3_cost)
 
