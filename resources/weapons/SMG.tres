@@ -12,5 +12,5 @@ pierce = 1
 cooldown = 0.125
 speed = 350.0
 projectile_amount = 1
-projectile_lifetime = 10.0
+projectile_lifetime = 0.5
 metadata/_custom_type_script = "uid://y8kexpxbwy2i"

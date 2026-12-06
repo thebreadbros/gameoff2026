@@ -15,3 +15,5 @@ disabled = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1308396943]
 texture = ExtResource("1_e8gcq")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

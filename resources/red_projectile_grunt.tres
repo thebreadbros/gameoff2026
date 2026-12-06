@@ -8,7 +8,7 @@
 script = ExtResource("1_xoe0l")
 _name = "Red  cadet"
 max_health = 20
-damage = 5.0
+damage = 3.0
 projectiles = true
 projectile_speed = 80.0
 proj_2_angle = 45.0

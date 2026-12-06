@@ -49,6 +49,19 @@ func _process(delta: float) -> void:
 	projectile_lifetime = current_weapon.projectile_lifetime
 	weapon_type = current_weapon.weapon_type
 	subclass = current_weapon.subclass
+	
+	if cooldown < 0.1:
+		cooldown = 0.1
+	
+	Global.damage = current_weapon.damage
+	Global.pierce = current_weapon.pierce
+	Global.cooldown = current_weapon.cooldown
+	Global._speed = current_weapon.speed
+	Global.projectile_amount = current_weapon.projectile_amount
+	Global.projectile_spread = current_weapon.projectile_spread
+	Global.projectile_lifetime = current_weapon.projectile_lifetime
+	Global.current_weapon = Global.player_class.starting_weapon
+	
 	if weapon_type == WEAPONTYPE.melee:
 		_sprite.scale.y = 1.5
 	else:
@@ -57,6 +70,7 @@ func _process(delta: float) -> void:
 		_sprite.offset.x = 3
 		_sprite.offset.y = -1
 	else:
+		
 		if h_dir == "right":
 			_sprite.offset.x = 0
 			_sprite.offset.y = -8
@@ -142,7 +156,7 @@ func _process(delta: float) -> void:
 	elif Input.is_action_pressed("attack") and can_attack == true and weapon_type == WEAPONTYPE.melee:
 		can_attack = false
 		is_attacking = true
-		_attack_cooldown_timer.start()
+		_attack_cooldown_timer.start(current_weapon.cooldown)
 		if h_dir == "left":
 			_anim_player.play("melee_attack_right")
 		else:

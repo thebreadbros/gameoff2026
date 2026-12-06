@@ -30,6 +30,7 @@ enemy=""
 EnemyProjectile=""
 Pickup=""
 enemy_hitbox=""
+projectile_blocker=""
 
 [input]
 

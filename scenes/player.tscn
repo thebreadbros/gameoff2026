@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://e3gblwht7f1i" path="res://assets/health_bar.png" id="7_fjrip"]
 [ext_resource type="AudioStream" uid="uid://yjqb8k5uhyod" path="res://sfx/Combat and Gore/kick.wav" id="7_smehm"]
 [ext_resource type="AudioStream" uid="uid://pg04txvp7hj0" path="res://sfx/Snake's SECOND Authentic Gun Sounds/Isolated/9mm/WAV/9mm Single Isolated.wav" id="7_ur7pv"]
+[ext_resource type="Texture2D" uid="uid://c6pwpv1m4ug2v" path="res://assets/game_jam_coin.png" id="11_d2wvv"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_onrkg"]
 radius = 5.0
@@ -56,7 +57,7 @@ _data = {
 radius = 0.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3v2ag"]
-radius = 15.0
+radius = 0.0
 height = 52.0
 
 [sub_resource type="Animation" id="Animation_d2wvv"]
@@ -116,6 +117,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_smehm"]
 resource_name = "melee_attack_right"
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -166,7 +168,7 @@ collision_mask = 32773
 script = ExtResource("1_onrkg")
 max_health = 15.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=620586142]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=620586142 groups=["player"]]
 position = Vector2(0, 9)
 shape = SubResource("CircleShape2D_onrkg")
 
@@ -212,7 +214,7 @@ position = Vector2(0, 9)
 position = Vector2(10, 0)
 scale = Vector2(0.25, 0.25)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="pivot/CharacterBody2D" unique_id=1508072029]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pivot/CharacterBody2D" unique_id=1508072029 groups=["player"]]
 scale = Vector2(1e-05, 1e-05)
 shape = SubResource("CircleShape2D_2hs0m")
 disabled = true
@@ -220,7 +222,7 @@ disabled = true
 [node name="Sprite2D" type="Sprite2D" parent="pivot/CharacterBody2D" unique_id=53998515]
 texture = ExtResource("3_hqtel")
 
-[node name="Area2D" type="Area2D" parent="pivot/CharacterBody2D" unique_id=1568023901 groups=["player"]]
+[node name="Area2D" type="Area2D" parent="pivot/CharacterBody2D" unique_id=1568023901 groups=["player", "projectile_blocker"]]
 position = Vector2(4.5474735e-13, 0)
 scale = Vector2(4, 4)
 script = ExtResource("3_sweqy")
@@ -228,7 +230,8 @@ script = ExtResource("3_sweqy")
 [node name="Marker2D" type="Marker2D" parent="pivot/CharacterBody2D/Area2D" unique_id=1224129158]
 scale = Vector2(0.25, 0.25)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="pivot/CharacterBody2D/Area2D" unique_id=1259365196]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pivot/CharacterBody2D/Area2D" unique_id=1259365196 groups=["player", "projectile_blocker"]]
+position = Vector2(-21, 0)
 shape = SubResource("CapsuleShape2D_3v2ag")
 disabled = true
 
@@ -239,7 +242,6 @@ offset = Vector2(0, -8)
 flip_h = true
 
 [node name="Marker2D2" type="Marker2D" parent="pivot/CharacterBody2D/Area2D" unique_id=183176530]
-position = Vector2(0, -4.0233135e-07)
 
 [node name="RayCast2D" type="RayCast2D" parent="pivot/CharacterBody2D/Area2D" unique_id=1324292916]
 position = Vector2(-12.5, 0)
@@ -260,7 +262,7 @@ one_shot = true
 
 [node name="hitbox" type="Area2D" parent="." unique_id=1415540974 groups=["player"]]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=1558071054]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=1558071054 groups=["player"]]
 position = Vector2(0, 9)
 shape = SubResource("CircleShape2D_tuyoq")
 
@@ -274,12 +276,11 @@ volume_db = -18.655
 autoplay = true
 
 [node name="PickupRange" type="Area2D" parent="." unique_id=970122570 groups=["player"]]
-visible = false
 scale = Vector2(30, 30)
 collision_layer = 32768
 collision_mask = 32768
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupRange" unique_id=103712506]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupRange" unique_id=103712506 groups=["player"]]
 position = Vector2(0, 0.3)
 shape = SubResource("CircleShape2D_smehm")
 
@@ -288,6 +289,12 @@ offset_left = -167.0
 offset_top = -81.0
 offset_right = -104.0
 offset_bottom = -58.0
+text = "1"
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1602076276]
+position = Vector2(-170, -68)
+scale = Vector2(2, 2)
+texture = ExtResource("11_d2wvv")
 
 [connection signal="area_entered" from="pivot/CharacterBody2D/Area2D" to="pivot/CharacterBody2D/Area2D" method="_on_area_entered"]
 [connection signal="timeout" from="pivot/CharacterBody2D/Area2D/attack_cooldown_timer" to="pivot/CharacterBody2D/Area2D" method="_on_attack_cooldown_timer_timeout"]

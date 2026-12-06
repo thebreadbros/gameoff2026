@@ -3,15 +3,21 @@
 [ext_resource type="Script" uid="uid://c47snd0jhn76r" path="res://scripts/bullet.gd" id="1_y25gk"]
 [ext_resource type="Texture2D" uid="uid://c4j0iyg1wo5u1" path="res://assets/hand.png" id="2_l5glv"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_y25gk"]
+radius = 4.0
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_v8qja"]
 radius = 6.0
 
-[node name="Area2D" type="Area2D" unique_id=312327287 groups=["player"]]
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1217878604 groups=["player"]]
 z_index = 2
+collision_layer = 0
+collision_mask = 0
 script = ExtResource("1_y25gk")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=84812868]
-shape = SubResource("CircleShape2D_v8qja")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=844371860]
+shape = SubResource("CircleShape2D_y25gk")
+disabled = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=779758836]
 texture = ExtResource("2_l5glv")
@@ -19,6 +25,11 @@ texture = ExtResource("2_l5glv")
 [node name="Timer" type="Timer" parent="." unique_id=1654488105]
 one_shot = true
 
-[connection signal="area_entered" from="." to="." method="_on_area_entered"]
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[node name="Area2D" type="Area2D" parent="." unique_id=1061127995 groups=["player"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=84812868]
+shape = SubResource("CircleShape2D_v8qja")
+
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

@@ -28,9 +28,7 @@ var _class:Class_Resource
 var projectile_scene:PackedScene
 
 var direction
-
 var pickup_reach = 30
-
 var current_health = 1
 
 var can_dash = true
@@ -41,17 +39,17 @@ var is_being_knocked_back = false
 
 
 func _ready() -> void:
-	current_health = max_health
 	_class = Global.player_class
 	speed = _class.speed
 	dash_speed = _class.dash_speed
 	max_health = _class.max_health
 	weapon.current_weapon = _class.starting_weapon
 	current_health = max_health
-	Exp_Bar.value = 0
+
 	_sprite.texture = _class._texture
 	pickup_range.scale.x = pickup_reach
 	pickup_range.scale.y = pickup_reach
+
 func _physics_process(_delta):
 	Global.Player = self
 	_apply_buffs()
@@ -66,7 +64,7 @@ func _physics_process(_delta):
 	else:
 		if _animplayer.current_animation == "walk":
 			_animplayer.stop()
-	round(current_health)
+	roundi(current_health)
 	exp = Exp_Bar.value
 	if exp == Exp_Bar.max_value:
 		Exp_Bar.value = 0
@@ -121,6 +119,12 @@ func _physics_process(_delta):
 			dash_cooldown_timer.start(1.5)
 	if current_health <= 0:
 		get_tree().change_scene_to_file("res://scenes/title_screen.tscn")
+	Global.player_class = _class
+	Global._speed = _class.speed 
+	Global.dash_speed = dash_speed
+	Global.max_health = max_health
+	Global.current_weapon = weapon.current_weapon 
+	Global.exp = Exp_Bar.value
 	move_and_slide()
 
 
@@ -149,13 +153,14 @@ func _apply_buffs():
 	if temp_upgrade != null:
 		weapon.damage += temp_upgrade.damage_buff
 		weapon.pierce += temp_upgrade.pierce_buff
-		weapon.cooldown +=temp_upgrade.cooldown_buff
+		weapon.cooldown -=temp_upgrade.cooldown_buff
 		speed +=temp_upgrade.speed_buff
+		dash_speed +=temp_upgrade.speed_buff
 		max_health += temp_upgrade.health_buff
 		pickup_range.scale.x += temp_upgrade.pickup_reach_buff
 		pickup_range.scale.y += temp_upgrade.pickup_reach_buff
 		current_health = max_health
-			#weapon.projectile_lifetime +=temp_upgrade.projectile_lifetime_buff
+		#weapon.projectile_lifetime +=temp_upgrade.projectile_lifetime_buff
 		temp_upgrade.queue_free()
 
 

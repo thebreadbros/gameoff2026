@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Upgrade_Resource" format=3 uid="uid://dbk23qe0880ln"]
+
+[ext_resource type="Script" uid="uid://20drklt0scs0" path="res://scripts/upgrade_resource.gd" id="1_5pdqe"]
+[ext_resource type="Texture2D" uid="uid://1v563t8qaxfc" path="res://assets/dani's_milk.png" id="2_o7xta"]
+
+[resource]
+script = ExtResource("1_5pdqe")
+texture = ExtResource("2_o7xta")
+health_buff = 3
+description = "+Health"
+cost = 10
+metadata/_custom_type_script = "uid://20drklt0scs0"

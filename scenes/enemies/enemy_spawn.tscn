@@ -1,0 +1,182 @@
+[gd_scene format=3 uid="uid://c5x4kl0s8ocfo"]
+
+[ext_resource type="Script" uid="uid://dlklafbxhxnyy" path="res://scenes/enemy_spawner.gd" id="1_ihdml"]
+[ext_resource type="Texture2D" uid="uid://blxw5acwqpf1a" path="res://assets/upgrade_ui_place_holder.png" id="2_qxu7a"]
+[ext_resource type="Texture2D" uid="uid://b852binqqjeb7" path="res://assets/upgrade_ui_button_place_holder.png" id="3_xlbyj"]
+[ext_resource type="PackedScene" uid="uid://ctc7h2hw4gfeg" path="res://scenes/enemies.tscn" id="4_1ed4j"]
+
+[node name="enemy_spawn" type="Node2D" unique_id=583859619]
+script = ExtResource("1_ihdml")
+
+[node name="Timer" type="Timer" parent="." unique_id=1205515424]
+wait_time = 0.1
+one_shot = true
+autostart = true
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1106878392]
+clip_children = 1
+
+[node name="shop_window" type="Sprite2D" parent="Node2D" unique_id=1898036221]
+position = Vector2(-61, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_qxu7a")
+
+[node name="TextureButton" type="TextureButton" parent="Node2D/shop_window" unique_id=388974521]
+z_index = 2
+offset_left = -44.0
+offset_top = 72.0
+offset_right = 40.0
+offset_bottom = 102.0
+texture_normal = ExtResource("3_xlbyj")
+stretch_mode = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/shop_window" unique_id=1713089017]
+position = Vector2(0, -32)
+scale = Vector2(4, 4)
+
+[node name="Label" type="Label" parent="Node2D/shop_window" unique_id=710982211]
+z_index = 2
+offset_left = -42.0
+offset_top = 74.0
+offset_right = 36.0
+offset_bottom = 97.0
+
+[node name="Label2" type="Label" parent="Node2D/shop_window" unique_id=556774955]
+z_index = 2
+offset_left = -38.0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="shop_window2" type="Sprite2D" parent="Node2D" unique_id=1789325239]
+position = Vector2(92, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_qxu7a")
+
+[node name="TextureButton2" type="TextureButton" parent="Node2D/shop_window2" unique_id=80424952]
+z_index = 2
+offset_left = -44.0
+offset_top = 72.0
+offset_right = 40.0
+offset_bottom = 102.0
+texture_normal = ExtResource("3_xlbyj")
+stretch_mode = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/shop_window2" unique_id=1965503452]
+position = Vector2(0, -32)
+scale = Vector2(4, 4)
+
+[node name="Label2" type="Label" parent="Node2D/shop_window2" unique_id=1056756145]
+z_index = 2
+offset_left = -42.0
+offset_top = 74.0
+offset_right = 36.0
+offset_bottom = 97.0
+
+[node name="Label3" type="Label" parent="Node2D/shop_window2" unique_id=694904253]
+z_index = 2
+offset_left = -40.0
+offset_right = 38.0
+offset_bottom = 23.0
+
+[node name="shop_window3" type="Sprite2D" parent="Node2D" unique_id=546770304]
+position = Vector2(15, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_qxu7a")
+
+[node name="TextureButton3" type="TextureButton" parent="Node2D/shop_window3" unique_id=740799390]
+z_index = 2
+offset_left = -44.0
+offset_top = 72.0
+offset_right = 40.0
+offset_bottom = 102.0
+texture_normal = ExtResource("3_xlbyj")
+stretch_mode = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D/shop_window3" unique_id=1498912755]
+position = Vector2(-4, -32)
+scale = Vector2(4, 4)
+
+[node name="Label3" type="Label" parent="Node2D/shop_window3" unique_id=645369093]
+z_index = 2
+offset_left = -42.0
+offset_top = 74.0
+offset_right = 36.0
+offset_bottom = 97.0
+
+[node name="Label4" type="Label" parent="Node2D/shop_window3" unique_id=1138569318]
+z_index = 2
+offset_left = -42.0
+offset_right = 36.0
+offset_bottom = 23.0
+
+[node name="TextureButton4" type="TextureButton" parent="Node2D" unique_id=1763992426]
+z_index = 2
+offset_left = -31.0
+offset_top = -88.0
+offset_right = 60.0
+offset_bottom = -65.0
+texture_normal = ExtResource("3_xlbyj")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="Node2D/TextureButton4" unique_id=723274274]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -1.0
+offset_right = 48.0
+offset_bottom = 22.0
+text = "Reroll:1"
+
+[node name="TextureButton5" type="TextureButton" parent="Node2D" unique_id=290357371]
+offset_left = -4.0
+offset_top = 69.0
+offset_right = 35.0
+offset_bottom = 92.0
+texture_normal = ExtResource("3_xlbyj")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="Node2D/TextureButton5" unique_id=629633698]
+layout_mode = 0
+offset_left = 3.0
+offset_right = 36.0
+offset_bottom = 23.0
+text = "Play"
+
+[node name="wave_timer" type="Timer" parent="." unique_id=1543368954]
+
+[node name="enemies" parent="." unique_id=1636411430 instance=ExtResource("4_1ed4j")]
+
+[node name="RedBasicTimer" type="Timer" parent="." unique_id=531095103]
+
+[node name="RedprojectileTimer" type="Timer" parent="." unique_id=996181220]
+
+[node name="RedchargerTimer" type="Timer" parent="." unique_id=716136910]
+
+[node name="RedBasicEliteTimer" type="Timer" parent="." unique_id=215312795]
+
+[node name="RedprojectileEliteTimer" type="Timer" parent="." unique_id=1043585246]
+
+[node name="RedhybridgruntTimer" type="Timer" parent="." unique_id=1368843422]
+wait_time = 7.0
+
+[node name="RedprojectilegruntTimer" type="Timer" parent="." unique_id=844353770]
+
+[node name="YellowBasicTimer" type="Timer" parent="." unique_id=1874887447]
+
+[node name="YellowProjectileTimer" type="Timer" parent="." unique_id=307790760]
+
+[node name="YellowBasicGruntTimer" type="Timer" parent="." unique_id=1659312720]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="button_up" from="Node2D/shop_window/TextureButton" to="." method="_on_texture_button_button_up"]
+[connection signal="button_up" from="Node2D/shop_window2/TextureButton2" to="." method="_on_texture_button_2_button_up"]
+[connection signal="button_up" from="Node2D/shop_window3/TextureButton3" to="." method="_on_texture_button_3_button_up"]
+[connection signal="button_up" from="Node2D/TextureButton4" to="." method="_on_texture_button_4_button_up"]
+[connection signal="button_up" from="Node2D/TextureButton5" to="." method="_on_texture_button_5_button_up"]
+[connection signal="timeout" from="wave_timer" to="." method="_on_wave_timer_timeout"]
+[connection signal="timeout" from="RedBasicTimer" to="." method="_on_red_basic_timer_timeout"]
+[connection signal="timeout" from="RedprojectileTimer" to="." method="_on_redprojectile_timer_timeout"]
+[connection signal="timeout" from="RedchargerTimer" to="." method="_on_redcharger_timer_timeout"]
+[connection signal="timeout" from="RedBasicEliteTimer" to="." method="_on_red_basic_elite_timer_timeout"]
+[connection signal="timeout" from="RedprojectileEliteTimer" to="." method="_on_redprojectile_elite_timer_timeout"]
+[connection signal="timeout" from="RedhybridgruntTimer" to="." method="_on_redhybridgrunt_timer_timeout"]
+[connection signal="timeout" from="RedprojectilegruntTimer" to="." method="_on_redprojectilegrunt_timer_timeout"]

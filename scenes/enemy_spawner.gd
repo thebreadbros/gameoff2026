@@ -5,6 +5,7 @@ extends Node2D
 @onready var upgrade_menu = $Node2D
 @onready var enemies = $enemies
 @onready var wave_display =$"../CharacterBody2D/Label2"
+@onready var wave_time_left_label = $"../CharacterBody2D/Label4"
 
 @onready var red_basic_timer =$RedBasicTimer
 @onready var red_projectile_timer =$RedprojectileTimer
@@ -30,6 +31,10 @@ extends Node2D
 @onready var shop_icon2 =$Node2D/shop_window2/Sprite2D
 @onready var shop_icon3 =$Node2D/shop_window3/Sprite2D
 
+@onready var shop_description1 = $Node2D/shop_window/Label2
+@onready var shop_description2 = $Node2D/shop_window2/Label3
+@onready var shop_description3 = $Node2D/shop_window3/Label4
+
 @onready var shop_label1 = $Node2D/shop_window/Label
 @onready var shop_label2 = $Node2D/shop_window2/Label2
 @onready var shop_label3 = $Node2D/shop_window3/Label3
@@ -53,6 +58,8 @@ var yellow_basic_grunt_spawn_cooldown = 1.4
 var yellow_basic_spawner_spawn_cooldown = 4
 var yellow_basic_charger_spawn_cooldown = 3.5
 var yellow_elite_charger_spawn_cooldown = 5
+
+var enemy_spawn_marker = preload("res://assets/enemy_spawn_marker.tscn")
 
 var current_wave = 1
 var rand_enemy
@@ -106,7 +113,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-
+	wave_time_left_label.text = str(ceili(_wave_timer.time_left))
 	wave_display.text = str(current_wave)
 	$Node2D.global_position = Global.Player.global_position
 	reroll_label.text = "Reroll: " + str(reroll_cost)
@@ -140,8 +147,8 @@ func _start_wave(wave: int):
 		red_projectile_grunt_timer.start(red_projectile_grunt_spawn_cooldown)
 		if current_wave < 4:
 			red_projectile_grunt_timer.stop()
-		if current_wave > 1:
-			get_tree().change_scene_to_file("res://scenes/classes/yellow.tscn")
+		if current_wave > 10:
+			get_tree().change_scene_to_file("res://scenes/yellow.tscn")
 
 
 
@@ -163,7 +170,7 @@ func _start_wave(wave: int):
 		if can_spawn_boss == true and current_wave == 2:
 			can_spawn_boss = false
 			yellow_boss_timer.start()
-		if current_wave >1:
+		if current_wave >10:
 			get_tree().change_scene_to_file("res://scenes/title_screen.tscn")
 	_wave_timer.start(wave_length)
 	$Node2D.hide()
@@ -218,9 +225,22 @@ func _stop_wave():
 
 func _spawn_enemy(enemy: PackedScene):
 	var new_enemy = enemy.instantiate()
-	new_enemy.global_position.x = randf_range(-582.819,506.427)
-	new_enemy.global_position.y = randf_range(-407.228,591.198)
+	var new_spawn_marker = enemy_spawn_marker.instantiate()
+	var new_global_x = randf_range(-582.819,506.427)
+	var new_global_y = randf_range(-407.228,591.198)
+	new_enemy.global_position.x = new_global_x
+	new_enemy.global_position.y = new_global_y
+
+	new_spawn_marker.global_position.x = new_global_x
+	new_spawn_marker.global_position.y = new_global_y
+
+	enemies.add_child(new_spawn_marker)
+	await get_tree().create_timer(1.5).timeout
+	if _wave_timer.is_stopped():
+		new_enemy.queue_free()
 	enemies.add_child(new_enemy)
+	if new_spawn_marker != null:
+		new_spawn_marker.queue_free()
 
 #func _choose_enemy():
 	#var rand_num
@@ -296,6 +316,7 @@ func _on_redprojectile_elite_timer_timeout() -> void:
 
 
 func _open_shop():
+	ceili(reroll_cost)
 	if shop_icon1.get_child(0) != null:
 		shop_icon1.get_child(0).queue_free()
 		shop_icon2.get_child(0).queue_free()
@@ -305,85 +326,85 @@ func _open_shop():
 		shop_icon1.add_child(dumbell.instantiate())
 		shop1_item = dumbell
 		shop1_cost = 10
-		shop1_cost *= (dumbell_times_bought * 0.3)
-		round(shop1_cost)
+		shop1_cost *= (dumbell_times_bought * 0.2)
+		roundi(shop1_cost)
 		shop_label1.text = str(shop1_cost)
 	if rand_upgrade1 == 2:
 		shop_icon1.add_child(sharp_shooter.instantiate())
 		shop1_item = sharp_shooter
 		shop1_cost = 10
-		shop1_cost *= (sharpshooter_times_bought * 0.3)
-		round(shop1_cost)
+		shop1_cost *= (sharpshooter_times_bought * 0.2)
+		roundi(shop1_cost)
 		shop_label1.text = str(shop1_cost)
 	if rand_upgrade1 == 3:
 		shop_icon1.add_child(danis_milk.instantiate())
 		shop1_item = danis_milk
 		shop1_cost = 10
-		shop1_cost *= (danis_milk_times_bought * 0.3)
-		round(shop1_cost)
+		shop1_cost *= (danis_milk_times_bought * 0.2)
+		roundi(shop1_cost)
 		shop_label1.text = str(shop1_cost)
 	if rand_upgrade1 == 4:
 		shop_icon1.add_child(extendo_grabber.instantiate())
 		shop1_item = extendo_grabber
 		shop1_cost = 10
-		shop1_cost *= (extendo_grabber_times_bought * 0.3)
-		round(shop1_cost)
+		shop1_cost *= (extendo_grabber_times_bought * 0.2)
+		roundi(shop1_cost)
 		shop_label1.text = str(shop1_cost)
 	if rand_upgrade1 == 5:
 		shop_icon1.add_child(boots.instantiate())
 		shop1_item = boots
 		shop1_cost = 10
-		shop1_cost *= (boots_times_bought * 0.3)
-		round(shop1_cost)
+		shop1_cost *= (boots_times_bought * 0.2)
+		roundi(shop1_cost)
 		shop_label1.text = str(shop1_cost)
 	if rand_upgrade1 == 6:
 		shop_icon1.add_child(efficiency.instantiate())
 		shop1_item = efficiency
 		shop1_cost = 10
-		shop1_cost *= (efficiency_times_bought * 0.3)
-		round(shop1_cost)
+		shop1_cost *= (efficiency_times_bought * 0.2)
+		roundi(shop1_cost)
 		shop_label1.text = str(shop1_cost)
 	var rand_upgrade2 = randi_range(1,5)
 	if rand_upgrade2 == 1:
 		shop_icon2.add_child(dumbell.instantiate())
 		shop2_item = dumbell
 		shop2_cost = 10
-		shop2_cost *= (dumbell_times_bought * 0.3)
-		round(shop2_cost)
+		shop2_cost *= (dumbell_times_bought * 0.2)
+		roundi(shop2_cost)
 		shop_label2.text = str(shop2_cost)
 	if rand_upgrade2 == 2:
 		shop_icon2.add_child(sharp_shooter.instantiate())
 		shop2_item = sharp_shooter
 		shop2_cost = 10
-		shop2_cost *= (sharpshooter_times_bought * 0.3)
-		round(shop2_cost)
+		shop2_cost *= (sharpshooter_times_bought * 0.2)
+		roundi(shop2_cost)
 		shop_label2.text = str(shop2_cost)
 	if rand_upgrade2 == 3:
 		shop_icon2.add_child(danis_milk.instantiate())
 		shop2_item = danis_milk
 		shop2_cost = 10
-		shop2_cost *= (danis_milk_times_bought * 0.3)
-		round(shop2_cost)
+		shop2_cost *= (danis_milk_times_bought * 0.2)
+		roundi(shop2_cost)
 		shop_label2.text = str(shop2_cost)
 	if rand_upgrade2 == 4:
 		shop_icon2.add_child(extendo_grabber.instantiate())
 		shop2_item = extendo_grabber
 		shop2_cost = 10
-		shop2_cost *= (extendo_grabber_times_bought * 0.3)
-		round(shop2_cost)
+		shop2_cost *= (extendo_grabber_times_bought * 0.2)
+		roundi(shop2_cost)
 		shop_label2.text = str(shop2_cost)
 	if rand_upgrade2 == 5:
 		shop_icon2.add_child(boots.instantiate())
 		shop2_item = boots
 		shop2_cost = 10
-		shop2_cost *= (boots_times_bought * 0.3)
-		round(shop2_cost)
+		shop2_cost *= (boots_times_bought * 0.2)
+		roundi(shop2_cost)
 		shop_label2.text = str(shop2_cost)
 	if rand_upgrade2 == 6:
 		shop_icon2.add_child(efficiency.instantiate())
 		shop2_item = efficiency
 		shop2_cost = 10
-		shop2_cost *= (efficiency_times_bought * 0.3)
+		shop2_cost *= (efficiency_times_bought * 0.2)
 		round(shop2_cost)
 		shop_label2.text = str(shop2_cost)
 	var rand_upgrade3 = randi_range(1,5)
@@ -391,46 +412,47 @@ func _open_shop():
 		shop_icon3.add_child(dumbell.instantiate())
 		shop3_item = dumbell
 		shop3_cost = 10
-		shop3_cost *= (dumbell_times_bought * 0.3)
-		round(shop3_cost)
+		shop3_cost *= (dumbell_times_bought * 0.2)
+		roundi(shop3_cost)
 		shop_label3.text = str(shop3_cost)
 	if rand_upgrade3 == 2:
 		shop_icon3.add_child(sharp_shooter.instantiate())
 		shop3_item = sharp_shooter
 		shop3_cost = 10
-		shop3_cost *= (sharpshooter_times_bought * 0.3)
-		round(shop3_cost)
+		shop3_cost *= (sharpshooter_times_bought * 0.2)
+		roundi(shop3_cost)
 		shop_label3.text = str(shop3_cost)
 	if rand_upgrade3 == 3:
 		shop_icon3.add_child(danis_milk.instantiate())
 		shop3_item = danis_milk
 		shop3_cost = 10
-		shop3_cost *= (danis_milk_times_bought * 0.3)
-		round(shop3_cost)
+		shop3_cost *= (danis_milk_times_bought * 0.2)
+		roundi(shop3_cost)
 		shop_label3.text = str(shop3_cost)
 	if rand_upgrade3 == 4:
 		shop_icon3.add_child(extendo_grabber.instantiate())
 		shop3_item = extendo_grabber
 		shop3_cost = 10
-		shop3_cost *= (extendo_grabber_times_bought * 0.3)
-		round(shop3_cost)
+		shop3_cost *= (extendo_grabber_times_bought * 0.2)
+		roundi(shop3_cost)
 		shop_label3.text = str(shop3_cost)
 	if rand_upgrade3 == 5:
 		shop_icon3.add_child(boots.instantiate())
 		shop3_item = boots
 		shop3_cost = 10
-		shop3_cost *= (boots_times_bought * 0.3)
-		round(shop3_cost)
+		shop3_cost *= (boots_times_bought * 0.2)
+		roundi(shop3_cost)
 		shop_label3.text = str(shop3_cost)
 	if rand_upgrade3 == 6:
 		shop_icon3.add_child(efficiency.instantiate())
 		shop3_item = efficiency
 		shop3_cost = 10
-		shop3_cost *= (efficiency_times_bought * 0.3)
-		round(shop3_cost)
+		shop3_cost *= (efficiency_times_bought * 0.2)
+		roundi(shop3_cost)
 		shop_label3.text = str(shop3_cost)
-
-
+	shop_description1.text = shop1_item.instantiate().upgrade.description
+	shop_description2.text = shop2_item.instantiate().upgrade.description
+	shop_description3.text = shop3_item.instantiate().upgrade.description
 func _on_texture_button_button_up() -> void:
 	if Global.Player.money >= shop1_cost:
 		Global.Player._upgrades.add_child(shop1_item.instantiate())
@@ -478,9 +500,10 @@ func _on_texture_button_5_button_up() -> void:
 
 func _on_texture_button_4_button_up() -> void:
 	if Global.Player.money >= reroll_cost:
-		_open_shop()
+		ceili(reroll_cost)
 		Global.Player.money -= reroll_cost
-		reroll_cost *= 2
+		reroll_cost = ceil(reroll_cost * 1.3)
+		_open_shop()
 
 
 func _on_redhybridgrunt_timer_timeout() -> void:

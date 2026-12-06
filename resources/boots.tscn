@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://deojlbgoijr1j"]
 
 [ext_resource type="Script" uid="uid://gshnciqedgnk" path="res://Upgrade_base.gd" id="1_kcn7r"]
-[ext_resource type="Resource" uid="uid://cgkrpsx3qghy3" path="res://resources/boots.tres" id="2_vic5s"]
+[ext_resource type="Resource" uid="uid://cgkrpsx3qghy3" path="res://resources/upgrades/boots.tres" id="2_vic5s"]
 [ext_resource type="Texture2D" uid="uid://dbtmkq3dw8nox" path="res://assets/Boots.png" id="4_onoqk"]
 
 [node name="upgrade" type="Node2D" unique_id=1986979281 node_paths=PackedStringArray("_sprite")]

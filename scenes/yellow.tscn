@@ -4,12 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://cstokxixv74nh" path="res://scenes/player.tscn" id="2_ig1j1"]
 [ext_resource type="Texture2D" uid="uid://dxbseydic05hf" path="res://assets/gamejambackup_tileset_temporary.png" id="3_rc4eu"]
 [ext_resource type="PackedScene" uid="uid://bsgn8aghv8f3v" path="res://assets/area_2d.tscn" id="4_iqeof"]
-[ext_resource type="Script" uid="uid://dlklafbxhxnyy" path="res://scenes/enemy_spawner.gd" id="5_ub4pu"]
-[ext_resource type="Texture2D" uid="uid://blxw5acwqpf1a" path="res://assets/upgrade_ui_place_holder.png" id="6_baa2u"]
-[ext_resource type="Texture2D" uid="uid://b852binqqjeb7" path="res://assets/upgrade_ui_button_place_holder.png" id="7_t46p5"]
-[ext_resource type="PackedScene" uid="uid://ctc7h2hw4gfeg" path="res://scenes/enemies.tscn" id="8_kwlyi"]
 [ext_resource type="Script" uid="uid://cbe6d6ocm0jj7" path="res://scenes/pause_menu.gd" id="9_ymrhm"]
 [ext_resource type="Texture2D" uid="uid://6gngd24pn32d" path="res://assets/ui/button square idle.png" id="10_nkh5t"]
+[ext_resource type="PackedScene" uid="uid://c5x4kl0s8ocfo" path="res://scenes/enemies/enemy_spawn.tscn" id="11_0ykvi"]
 [ext_resource type="Texture2D" uid="uid://owi3vh7eo03s" path="res://assets/ui/button wide idle.png" id="11_ltld2"]
 [ext_resource type="Texture2D" uid="uid://b6mec2pt0buhg" path="res://assets/ui/button wide clicked.png" id="12_eqlxk"]
 [ext_resource type="Texture2D" uid="uid://cmipiwqwor0v0" path="res://assets/ui/button wide hover.png" id="13_4qfbx"]
@@ -95,152 +92,6 @@ tile_set = SubResource("TileSet_i7aae")
 
 [node name="crosshair" parent="." unique_id=2035332534 instance=ExtResource("4_iqeof")]
 
-[node name="enemy_spawn" type="Node2D" parent="." unique_id=1997117133]
-script = ExtResource("5_ub4pu")
-
-[node name="Timer" type="Timer" parent="enemy_spawn" unique_id=434238]
-wait_time = 0.1
-one_shot = true
-autostart = true
-
-[node name="Node2D" type="Node2D" parent="enemy_spawn" unique_id=1040525953]
-clip_children = 1
-
-[node name="shop_window" type="Sprite2D" parent="enemy_spawn/Node2D" unique_id=2020588434]
-position = Vector2(-61, 0)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("6_baa2u")
-
-[node name="TextureButton" type="TextureButton" parent="enemy_spawn/Node2D/shop_window" unique_id=1021979979]
-z_index = 2
-offset_left = -44.0
-offset_top = 72.0
-offset_right = 40.0
-offset_bottom = 102.0
-texture_normal = ExtResource("7_t46p5")
-stretch_mode = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="enemy_spawn/Node2D/shop_window" unique_id=403204113]
-
-[node name="Label" type="Label" parent="enemy_spawn/Node2D/shop_window" unique_id=374807343]
-z_index = 2
-offset_left = -42.0
-offset_top = 74.0
-offset_right = 36.0
-offset_bottom = 97.0
-text = "sa"
-
-[node name="shop_window2" type="Sprite2D" parent="enemy_spawn/Node2D" unique_id=2031931302]
-position = Vector2(92, 0)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("6_baa2u")
-
-[node name="TextureButton2" type="TextureButton" parent="enemy_spawn/Node2D/shop_window2" unique_id=175982469]
-z_index = 2
-offset_left = -44.0
-offset_top = 72.0
-offset_right = 40.0
-offset_bottom = 102.0
-texture_normal = ExtResource("7_t46p5")
-stretch_mode = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="enemy_spawn/Node2D/shop_window2" unique_id=1568822940]
-
-[node name="Label2" type="Label" parent="enemy_spawn/Node2D/shop_window2" unique_id=410372290]
-z_index = 2
-offset_left = -42.0
-offset_top = 74.0
-offset_right = 36.0
-offset_bottom = 97.0
-
-[node name="shop_window3" type="Sprite2D" parent="enemy_spawn/Node2D" unique_id=1012547555]
-position = Vector2(15, 0)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("6_baa2u")
-
-[node name="TextureButton3" type="TextureButton" parent="enemy_spawn/Node2D/shop_window3" unique_id=646663223]
-z_index = 2
-offset_left = -44.0
-offset_top = 72.0
-offset_right = 40.0
-offset_bottom = 102.0
-texture_normal = ExtResource("7_t46p5")
-stretch_mode = 0
-
-[node name="Sprite2D" type="Sprite2D" parent="enemy_spawn/Node2D/shop_window3" unique_id=298193119]
-
-[node name="Label3" type="Label" parent="enemy_spawn/Node2D/shop_window3" unique_id=1826298506]
-z_index = 2
-offset_left = -42.0
-offset_top = 74.0
-offset_right = 36.0
-offset_bottom = 97.0
-
-[node name="TextureButton4" type="TextureButton" parent="enemy_spawn/Node2D" unique_id=1084144731]
-z_index = 2
-offset_left = -31.0
-offset_top = -88.0
-offset_right = 60.0
-offset_bottom = -65.0
-texture_normal = ExtResource("7_t46p5")
-stretch_mode = 0
-
-[node name="Label" type="Label" parent="enemy_spawn/Node2D/TextureButton4" unique_id=1797591070]
-layout_mode = 0
-offset_left = 2.0
-offset_top = -1.0
-offset_right = 48.0
-offset_bottom = 22.0
-text = "Reroll:1"
-
-[node name="TextureButton5" type="TextureButton" parent="enemy_spawn/Node2D" unique_id=1987488351]
-offset_left = -4.0
-offset_top = 69.0
-offset_right = 35.0
-offset_bottom = 92.0
-texture_normal = ExtResource("7_t46p5")
-stretch_mode = 0
-
-[node name="Label" type="Label" parent="enemy_spawn/Node2D/TextureButton5" unique_id=413735582]
-layout_mode = 0
-offset_left = 3.0
-offset_right = 36.0
-offset_bottom = 23.0
-text = "Play"
-
-[node name="wave_timer" type="Timer" parent="enemy_spawn" unique_id=398032613]
-
-[node name="enemies" parent="enemy_spawn" unique_id=1636411430 instance=ExtResource("8_kwlyi")]
-
-[node name="RedBasicTimer" type="Timer" parent="enemy_spawn" unique_id=501057708]
-
-[node name="RedprojectileTimer" type="Timer" parent="enemy_spawn" unique_id=1330456302]
-
-[node name="RedchargerTimer" type="Timer" parent="enemy_spawn" unique_id=1582603970]
-
-[node name="RedBasicEliteTimer" type="Timer" parent="enemy_spawn" unique_id=22842158]
-
-[node name="RedprojectileEliteTimer" type="Timer" parent="enemy_spawn" unique_id=990602874]
-
-[node name="RedhybridgruntTimer" type="Timer" parent="enemy_spawn" unique_id=1940049157]
-wait_time = 7.0
-
-[node name="RedprojectilegruntTimer" type="Timer" parent="enemy_spawn" unique_id=1505369606]
-
-[node name="YellowBasicTimer" type="Timer" parent="enemy_spawn" unique_id=1228964898]
-
-[node name="YellowProjectileTimer" type="Timer" parent="enemy_spawn" unique_id=726234862]
-
-[node name="YellowBasicGruntTimer" type="Timer" parent="enemy_spawn" unique_id=1972899992]
-
-[node name="YellowBasicSpawnerTimer" type="Timer" parent="enemy_spawn" unique_id=629253167]
-
-[node name="YellowBasicChargerTimer" type="Timer" parent="enemy_spawn" unique_id=480211916]
-
-[node name="YellowEliteChargerTimer" type="Timer" parent="enemy_spawn" unique_id=1447756072]
-
-[node name="YellowBOSSTimer" type="Timer" parent="enemy_spawn" unique_id=740351982]
-
 [node name="menu" type="Node2D" parent="." unique_id=2095083124]
 z_index = 4
 scale = Vector2(0.1, 0.1)
@@ -287,29 +138,10 @@ label_settings = SubResource("LabelSettings_354ud")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1298415362]
 stream = ExtResource("14_nkh5t")
-volume_db = -10.0
+volume_db = -20.0
 autoplay = true
 
-[connection signal="timeout" from="enemy_spawn/Timer" to="enemy_spawn" method="_on_timer_timeout"]
-[connection signal="button_up" from="enemy_spawn/Node2D/shop_window/TextureButton" to="enemy_spawn" method="_on_texture_button_button_up"]
-[connection signal="button_up" from="enemy_spawn/Node2D/shop_window2/TextureButton2" to="enemy_spawn" method="_on_texture_button_2_button_up"]
-[connection signal="button_up" from="enemy_spawn/Node2D/shop_window3/TextureButton3" to="enemy_spawn" method="_on_texture_button_3_button_up"]
-[connection signal="button_up" from="enemy_spawn/Node2D/TextureButton4" to="enemy_spawn" method="_on_texture_button_4_button_up"]
-[connection signal="button_up" from="enemy_spawn/Node2D/TextureButton5" to="enemy_spawn" method="_on_texture_button_5_button_up"]
-[connection signal="timeout" from="enemy_spawn/wave_timer" to="enemy_spawn" method="_on_wave_timer_timeout"]
-[connection signal="timeout" from="enemy_spawn/RedBasicTimer" to="enemy_spawn" method="_on_red_basic_timer_timeout"]
-[connection signal="timeout" from="enemy_spawn/RedprojectileTimer" to="enemy_spawn" method="_on_redprojectile_timer_timeout"]
-[connection signal="timeout" from="enemy_spawn/RedchargerTimer" to="enemy_spawn" method="_on_redcharger_timer_timeout"]
-[connection signal="timeout" from="enemy_spawn/RedBasicEliteTimer" to="enemy_spawn" method="_on_red_basic_elite_timer_timeout"]
-[connection signal="timeout" from="enemy_spawn/RedprojectileEliteTimer" to="enemy_spawn" method="_on_redprojectile_elite_timer_timeout"]
-[connection signal="timeout" from="enemy_spawn/RedhybridgruntTimer" to="enemy_spawn" method="_on_redhybridgrunt_timer_timeout"]
-[connection signal="timeout" from="enemy_spawn/RedprojectilegruntTimer" to="enemy_spawn" method="_on_redprojectilegrunt_timer_timeout"]
-[connection signal="timeout" from="enemy_spawn/YellowBasicTimer" to="enemy_spawn" method="_on_yellow_basic_timer_timeout"]
-[connection signal="timeout" from="enemy_spawn/YellowProjectileTimer" to="enemy_spawn" method="_on_yellow_projectile_timer_timeout"]
-[connection signal="timeout" from="enemy_spawn/YellowBasicGruntTimer" to="enemy_spawn" method="_on_yellow_basic_grunt_timer_timeout"]
-[connection signal="timeout" from="enemy_spawn/YellowBasicSpawnerTimer" to="enemy_spawn" method="_on_yellow_basic_spawner_timer_timeout"]
-[connection signal="timeout" from="enemy_spawn/YellowBasicChargerTimer" to="enemy_spawn" method="_on_yellow_basic_charger_timer_timeout"]
-[connection signal="timeout" from="enemy_spawn/YellowEliteChargerTimer" to="enemy_spawn" method="_on_yellow_elite_charger_timer_timeout"]
-[connection signal="timeout" from="enemy_spawn/YellowBOSSTimer" to="enemy_spawn" method="_on_yellow_boss_timer_timeout"]
+[node name="enemy_spawn" parent="." unique_id=583859619 instance=ExtResource("11_0ykvi")]
+
 [connection signal="button_up" from="menu/TextureButton" to="menu" method="_on_texture_button_button_up"]
 [connection signal="button_up" from="menu/TextureButton2" to="menu" method="_on_texture_button_2_button_up"]

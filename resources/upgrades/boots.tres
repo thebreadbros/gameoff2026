@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Upgrade_Resource" format=3 uid="uid://cgkrpsx3qghy3"]
+
+[ext_resource type="Script" uid="uid://20drklt0scs0" path="res://scripts/upgrade_resource.gd" id="1_hq4xl"]
+[ext_resource type="Texture2D" uid="uid://dbtmkq3dw8nox" path="res://assets/Boots.png" id="2_vv1hf"]
+
+[resource]
+script = ExtResource("1_hq4xl")
+texture = ExtResource("2_vv1hf")
+speed_buff = 20.0
+projectile_speed_buff = 50.0
+description = "+Speed"
+cost = 8
+metadata/_custom_type_script = "uid://20drklt0scs0"

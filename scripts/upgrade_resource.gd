@@ -10,4 +10,5 @@ class_name Upgrade_Resource
 @export var projectile_speed_buff:float
 @export var health_buff:int
 @export var defense_buff:int
+@export var description:String
 @export var cost:int
