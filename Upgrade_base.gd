@@ -9,6 +9,7 @@ var cooldown_buff:float
 var speed_buff:float
 var projectile_amount_buff:int
 var projectile_speed_buff:float
+var projectile_bounce_buff:bool
 var health_buff:int
 var cost:int
 # Called when the node enters the scene tree for the first time.
@@ -20,6 +21,7 @@ func _enter_tree()-> void:
 	speed_buff = upgrade.speed_buff
 	projectile_amount_buff = upgrade.speed_buff
 	projectile_speed_buff = upgrade.projectile_speed_buff
+	projectile_bounce_buff = upgrade.projectile_bounce
 	health_buff = upgrade.health_buff
 	cost = upgrade.cost
 	_sprite.texture = upgrade.texture

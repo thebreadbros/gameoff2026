@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Upgrade_Resource" format=3 uid="uid://x4xjv4m0yps5"]
+
+[ext_resource type="Script" uid="uid://20drklt0scs0" path="res://scripts/upgrade_resource.gd" id="1_ywcwb"]
+
+[resource]
+script = ExtResource("1_ywcwb")
+pierce_buff = 1
+speed_buff = 10.0
+projectile_bounce = true
+metadata/_custom_type_script = "uid://20drklt0scs0"

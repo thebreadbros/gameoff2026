@@ -154,6 +154,8 @@ func _apply_buffs():
 		weapon.damage += temp_upgrade.damage_buff
 		weapon.pierce += temp_upgrade.pierce_buff
 		weapon.cooldown -=temp_upgrade.cooldown_buff
+		weapon.speed += temp_upgrade.speed_buff
+		weapon.projectile_bounce = temp_upgrade.projectile_bounce_buff
 		speed +=temp_upgrade.speed_buff
 		dash_speed +=temp_upgrade.speed_buff
 		max_health += temp_upgrade.health_buff
