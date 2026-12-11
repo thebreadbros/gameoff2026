@@ -128,7 +128,7 @@ text = "Quit"
 label_settings = SubResource("LabelSettings_5ktt4")
 
 [node name="Label4" type="Label" parent="CharacterBody2D" unique_id=1354572014]
-offset_left = -11.0
+offset_left = -61.0
 offset_top = -116.0
 offset_right = 21.0
 offset_bottom = -93.0

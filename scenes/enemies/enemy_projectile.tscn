@@ -6,7 +6,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_e58y6"]
 radius = 6.0827627
 
-[node name="Area2D" type="Area2D" unique_id=269719635 groups=["EnemyProjectile", "Projectile_blocker"]]
+[node name="Area2D" type="Area2D" unique_id=269719635 groups=["EnemyProjectile"]]
 collision_layer = 4
 collision_mask = 4
 script = ExtResource("1_lnuoc")

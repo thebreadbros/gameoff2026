@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_jqedg")
 texture = ExtResource("2_4qt5m")
-damage_buff = 7
+damage_buff = 10
 description = "+Damage"
 cost = 20
 metadata/_custom_type_script = "uid://20drklt0scs0"

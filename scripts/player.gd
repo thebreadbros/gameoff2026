@@ -40,10 +40,18 @@ var is_being_knocked_back = false
 
 func _ready() -> void:
 	_class = Global.player_class
-	speed = _class.speed
-	dash_speed = _class.dash_speed
-	max_health = _class.max_health
-	weapon.current_weapon = _class.starting_weapon
+	Global.starting_weapon = _class.starting_weapon
+	
+	if Global.speed != 0:
+		speed = Global.speed
+		dash_speed = Global.dash_speed
+		max_health = Global.max_health
+		weapon.current_weapon = Global.starting_weapon
+	else:
+		speed = _class.speed
+		dash_speed = _class.dash_speed
+		max_health = _class.max_health
+		weapon.current_weapon = _class.starting_weapon
 	current_health = max_health
 
 	_sprite.texture = _class._texture
@@ -73,8 +81,8 @@ func _physics_process(_delta):
 		max_health += round(exp_scale.sample(level) * 100)
 		current_health = max_health
 		weapon.damage += round(exp_scale.sample(level) * 100)
-	money_display.text = str(money)
-	wave_display = $"../enemy_spawn"
+	money_display.text = "$" +str(money)
+	wave_display = "Wave:" + str($"../enemy_spawn")
 	health_bar.max_value = max_health
 	health_bar.value = current_health
 	health_label.text = str(current_health)
@@ -120,11 +128,10 @@ func _physics_process(_delta):
 	if current_health <= 0:
 		get_tree().change_scene_to_file("res://scenes/title_screen.tscn")
 	Global.player_class = _class
-	Global._speed = _class.speed 
+	Global.speed = speed 
 	Global.dash_speed = dash_speed
 	Global.max_health = max_health
-	Global.current_weapon = weapon.current_weapon 
-	Global.exp = Exp_Bar.value
+
 	move_and_slide()
 
 
@@ -155,13 +162,22 @@ func _apply_buffs():
 		weapon.pierce += temp_upgrade.pierce_buff
 		weapon.cooldown -=temp_upgrade.cooldown_buff
 		weapon.speed += temp_upgrade.speed_buff
-		weapon.projectile_bounce = temp_upgrade.projectile_bounce_buff
 		speed +=temp_upgrade.speed_buff
 		dash_speed +=temp_upgrade.speed_buff
 		max_health += temp_upgrade.health_buff
 		pickup_range.scale.x += temp_upgrade.pickup_reach_buff
 		pickup_range.scale.y += temp_upgrade.pickup_reach_buff
 		current_health = max_health
+		weapon.projectile_split_amount += temp_upgrade.projectile_split_amount_buff
+		weapon.projectile_grow_speed += temp_upgrade.projectile_grow_speed_buff
+		if weapon.projectile_bounce != true:
+			weapon.projectile_bounce = temp_upgrade.projectile_bounce_buff
+		if weapon.projectile_home != true:
+			weapon.projectile_home = temp_upgrade.projectile_home_buff
+		if weapon.projectile_split != true:
+			weapon.projectile_split = temp_upgrade.projectile_split_buff
+		if weapon.projectile_grow != true:
+			weapon.projectile_grow = temp_upgrade.projectile_grow_buff
 		#weapon.projectile_lifetime +=temp_upgrade.projectile_lifetime_buff
 		temp_upgrade.queue_free()
 

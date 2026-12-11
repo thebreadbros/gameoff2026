@@ -57,7 +57,7 @@ _data = {
 radius = 0.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3v2ag"]
-radius = 0.0
+radius = 15.0
 height = 52.0
 
 [sub_resource type="Animation" id="Animation_d2wvv"]
@@ -231,7 +231,6 @@ script = ExtResource("3_sweqy")
 scale = Vector2(0.25, 0.25)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="pivot/CharacterBody2D/Area2D" unique_id=1259365196 groups=["player", "projectile_blocker"]]
-position = Vector2(-21, 0)
 shape = SubResource("CapsuleShape2D_3v2ag")
 disabled = true
 
@@ -276,6 +275,7 @@ volume_db = -18.655
 autoplay = true
 
 [node name="PickupRange" type="Area2D" parent="." unique_id=970122570 groups=["player"]]
+visible = false
 scale = Vector2(30, 30)
 collision_layer = 32768
 collision_mask = 32768

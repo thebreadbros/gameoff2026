@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://d3fkeq80k1lqm"]
+
+[ext_resource type="Script" uid="uid://gshnciqedgnk" path="res://Upgrade_base.gd" id="1_sy703"]
+[ext_resource type="Resource" uid="uid://y3wvk8nrlnjp" path="res://resources/upgrades/heat_seeker.tres" id="2_iopdy"]
+[ext_resource type="Texture2D" uid="uid://dar0n748117h" path="res://assets/Heat_seeker.png" id="2_m4lml"]
+
+[node name="upgrade" type="Node2D" unique_id=1986979281 node_paths=PackedStringArray("_sprite")]
+script = ExtResource("1_sy703")
+_sprite = NodePath("Sprite2D")
+upgrade = ExtResource("2_iopdy")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=44091052]
+texture = ExtResource("2_m4lml")

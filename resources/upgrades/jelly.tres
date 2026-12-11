@@ -1,10 +1,14 @@
 [gd_resource type="Resource" script_class="Upgrade_Resource" format=3 uid="uid://x4xjv4m0yps5"]
 
 [ext_resource type="Script" uid="uid://20drklt0scs0" path="res://scripts/upgrade_resource.gd" id="1_ywcwb"]
+[ext_resource type="Texture2D" uid="uid://dvatprv8kbirg" path="res://assets/jelly.png" id="2_fid78"]
 
 [resource]
 script = ExtResource("1_ywcwb")
+texture = ExtResource("2_fid78")
 pierce_buff = 1
 speed_buff = 10.0
 projectile_bounce = true
+description = "+bounce"
+cost = 10
 metadata/_custom_type_script = "uid://20drklt0scs0"

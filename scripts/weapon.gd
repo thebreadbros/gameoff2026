@@ -18,6 +18,12 @@ var projectiles_spawned = 0
 var target_pos = Vector2.ZERO
 var h_dir = "left"
 
+var projectile_bounce
+var projectile_home
+var projectile_split
+var projectile_split_amount
+var projectile_grow:bool
+var projectile_grow_speed = 0
 var can_attack = true
 var is_attacking = false
 var bullet = preload("res://scenes/bullet.tscn")
@@ -33,35 +39,61 @@ var weapon_type
 var subclass
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	current_weapon = Global.player_class.starting_weapon
+	if Global.damage!= 0:
+		projectile_split_amount = Global.projectile_split_amount
+		current_weapon = Global.player_class.starting_weapon
+		weapon_name = Global.weapon_name
+		damage = Global.damage
+		pierce = Global.pierce
+		cooldown = Global.cooldown
+		speed = Global.bullet_speed
+		projectile_amount = Global.projectile_amount
+		projectile_spread = Global.projectile_spread
+		projectile_lifetime = Global.projectile_lifetime
+		projectile_bounce = Global.projectile_bounce
+		projectile_home = Global.projectile_home
+		projectile_split = Global.projectile_split
+		projectile_split_amount = Global.projectile_split_amount
+		projectile_grow = Global.projectile_grow
+		projectile_grow_speed = Global.projectile_grow_speed
+		weapon_type = Global.weapon_type
+		subclass = Global.subclass
+	else:
+		projectile_split_amount = 1
+		weapon_name = current_weapon.weapon_name
+		damage = current_weapon.damage
+		pierce = current_weapon.pierce
+		cooldown = current_weapon.cooldown
+		speed = current_weapon.speed
+		projectile_amount = current_weapon.projectile_amount
+		projectile_spread = current_weapon.projectile_spread
+		projectile_lifetime = current_weapon.projectile_lifetime
+		weapon_type = current_weapon.weapon_type
+		subclass = current_weapon.subclass
+	_sprite.texture = current_weapon._texture
+	current_weapon = Global.starting_weapon
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	_raycast.target_position = to_local(get_global_mouse_position()) * 10000000000
-	current_weapon = Global.player_class.starting_weapon
-	weapon_name = current_weapon.weapon_name
-	_sprite.texture = current_weapon._texture
-	damage = current_weapon.damage
-	pierce = current_weapon.pierce
-	cooldown = current_weapon.cooldown
-	speed = current_weapon.speed
-	projectile_amount = current_weapon.projectile_amount
-	projectile_spread = current_weapon.projectile_spread
-	projectile_lifetime = current_weapon.projectile_lifetime
-	weapon_type = current_weapon.weapon_type
-	subclass = current_weapon.subclass
-	
-	if cooldown < 0.1:
-		cooldown = 0.1
-	
-	Global.damage = current_weapon.damage
-	Global.pierce = current_weapon.pierce
-	Global.cooldown = current_weapon.cooldown
-	Global._speed = current_weapon.speed
-	Global.projectile_amount = current_weapon.projectile_amount
-	Global.projectile_spread = current_weapon.projectile_spread
-	Global.projectile_lifetime = current_weapon.projectile_lifetime
-	Global.current_weapon = Global.player_class.starting_weapon
-	
+	if cooldown < 0.01:
+		cooldown = 0.01
+	Global.damage = damage
+	Global.pierce = pierce
+	Global.cooldown = cooldown
+	Global.bullet_speed = speed
+	Global.projectile_amount = projectile_amount
+	Global.projectile_spread = projectile_spread
+	Global.projectile_lifetime = projectile_lifetime
+	Global.projectile_bounce = projectile_bounce
+	Global.projectile_home = projectile_home
+	Global.projectile_split = projectile_split
+	Global.projectile_split_amount = projectile_split_amount
+	Global.projectile_grow = projectile_grow
+	Global.projectile_grow_speed = projectile_grow_speed
+	Global.weapon_type = weapon_type
+	Global.subclass = subclass
+	current_weapon = Global.starting_weapon
 	if weapon_type == WEAPONTYPE.melee:
 		_sprite.scale.y = 1.5
 	else:
@@ -87,6 +119,12 @@ func _process(delta: float) -> void:
 			new_projectile.spawnpos = global_position
 			new_projectile.damage = damage
 			new_projectile.pierce = pierce
+			new_projectile.projectile_bounce = projectile_bounce
+			new_projectile.projectile_home = projectile_home
+			new_projectile.splits_left = projectile_split_amount
+			new_projectile.projectile_split = projectile_split
+			new_projectile.projectile_grow = projectile_grow
+			new_projectile.projectile_grow_speed = projectile_grow_speed
 			can_attack = false
 			_attack_cooldown_timer.start(cooldown)
 			main.add_child(new_projectile)
@@ -100,6 +138,12 @@ func _process(delta: float) -> void:
 				new_projectile.spawnpos = global_position
 				new_projectile.damage = damage
 				new_projectile.pierce = pierce
+				new_projectile.projectile_bounce = projectile_bounce
+				new_projectile.projectile_home = projectile_home
+				new_projectile.splits_left = projectile_split_amount
+				new_projectile.projectile_split = projectile_split
+				new_projectile.projectile_grow = projectile_grow
+				new_projectile.projectile_grow_speed = projectile_grow_speed
 				if projectiles_spawned == 1:
 					new_projectile.spawnrot = projectile_spread
 				if projectiles_spawned == 2:
@@ -118,6 +162,12 @@ func _process(delta: float) -> void:
 				new_projectile.spawnpos = global_position
 				new_projectile.pierce = pierce
 				new_projectile.damage = damage
+				new_projectile.projectile_bounce = projectile_bounce
+				new_projectile.projectile_home = projectile_home
+				new_projectile.projectile_home = projectile_home
+				new_projectile.splits_left = projectile_split_amount
+				new_projectile.projectile_split = projectile_split
+				new_projectile.projectile_grow = projectile_grow
 				if projectiles_spawned == 1:
 					new_projectile.spawnrot = projectile_spread
 				if projectiles_spawned == 2:
@@ -138,6 +188,12 @@ func _process(delta: float) -> void:
 				new_projectile.spawnpos = global_position
 				new_projectile.pierce = pierce
 				new_projectile.damage = damage
+				new_projectile.projectile_bounce = projectile_bounce
+				new_projectile.projectile_home = projectile_home
+				new_projectile.projectile_home = projectile_home
+				new_projectile.splits_left = projectile_split_amount
+				new_projectile.projectile_split = projectile_split
+				new_projectile.projectile_grow = projectile_grow
 				if projectiles_spawned == 1:
 					new_projectile.spawnrot = projectile_spread
 				if projectiles_spawned == 2:

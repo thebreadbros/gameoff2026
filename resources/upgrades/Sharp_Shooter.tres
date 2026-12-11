@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_okoqk")
 texture = ExtResource("2_kclac")
-damage_buff = 3
+pierce_buff = 1
 speed_buff = -3.0
 projectile_speed_buff = 50.0
 description = "+Bullet Spd"

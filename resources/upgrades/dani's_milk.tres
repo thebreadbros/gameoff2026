@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_5pdqe")
 texture = ExtResource("2_o7xta")
-health_buff = 3
+health_buff = 5
 description = "+Health"
 cost = 10
 metadata/_custom_type_script = "uid://20drklt0scs0"

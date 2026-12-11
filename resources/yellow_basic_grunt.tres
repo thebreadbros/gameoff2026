@@ -7,10 +7,10 @@
 script = ExtResource("1_5r6eu")
 _name = "Yellow Grunt"
 colour = 2
-max_health = 12
+max_health = 60
 speed = 1200.0
 damage = 1.0
-defense = 3
+defense = 10
 value = 3
 difficulty_scale = ExtResource("1_f3y85")
 spawn_wave = 3

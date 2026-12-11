@@ -19,9 +19,8 @@ extends Node2D
 @onready var yellow_projectile_timer = $YellowProjectileTimer
 @onready var yellow_basic_grunt_timer = $YellowBasicGruntTimer
 @onready var yellow_basic_spawner_timer = $YellowBasicSpawnerTimer
-@onready var yellow_basic_charger_timer = $YellowBasicChargerTimer
+@onready var yellow_basic_charger_timer =$YellowChargerTimer
 @onready var yellow_elite_charger_timer = $YellowEliteChargerTimer
-@onready var yellow_boss_timer = $YellowBOSSTimer
 
 @onready var shop_window1 = $Node2D/shop_window/TextureButton
 @onready var shop_window2 = $Node2D/shop_window2/TextureButton2
@@ -70,6 +69,10 @@ var danis_milk_times_bought = 1
 var extendo_grabber_times_bought = 1
 var boots_times_bought = 1
 var efficiency_times_bought = 1
+var jelly_times_bought = 1
+var heat_seeker_times_bought = 1
+var duplicator_times_bought = 1
+var seed_times_bought = 1
 
 var red_basic = preload("res://scenes/enemies/red/red_basic_enemy.tscn")
 var red_basic_projectile = preload("res://scenes/enemies/red/red_projectile_enemy.tscn")
@@ -92,12 +95,17 @@ var danis_milk = preload("res://resources/dani's_milk.tscn")
 var extendo_grabber = preload("res://resources/extendo-grabber.tscn")
 var boots = preload("res://resources/boots.tscn")
 var efficiency = preload("res://resources/efficiency.tscn")
+var jelly = preload("res://resources/jelly.tscn")
+var heat_seeker = preload("res://scenes/Heat_seeker.tscn")
+var duplicator = preload("res://resources/duplicator.tscn")
+var seed = preload("res://resources/upgrades/Seed.tscn")
 
 var soldout = preload("res://resources/soldout.tscn")
 
 var shop1_item
 var shop2_item
 var shop3_item
+
 var shop1_cost
 var shop2_cost
 var shop3_cost
@@ -113,11 +121,12 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	wave_time_left_label.text = str(ceili(_wave_timer.time_left))
+	wave_time_left_label.text = "Time Left:" + str(ceili(_wave_timer.time_left))
 	wave_display.text = str(current_wave)
 	$Node2D.global_position = Global.Player.global_position
 	reroll_label.text = "Reroll: " + str(reroll_cost)
 	Global.current_wave = current_wave
+	Global.enemy_scene = enemies
 func _on_timer_timeout() -> void:
 	_spawn_timer.start(0.1)
 
@@ -158,18 +167,12 @@ func _start_wave(wave: int):
 		yellow_basic_grunt_timer.start(yellow_basic_grunt_spawn_cooldown)
 		yellow_basic_spawner_timer.start(yellow_basic_spawner_spawn_cooldown)
 		yellow_basic_charger_timer.start(yellow_basic_charger_spawn_cooldown)
-		if current_wave <2:
-			yellow_projectile_timer.stop()
 		if current_wave <3:
 			yellow_basic_grunt_timer.stop()
-			yellow_basic_spawner_timer.stop()
 		if current_wave < 4:
 			yellow_basic_charger_timer.stop()
 		if current_wave < 6:
 			yellow_elite_charger_timer.stop()
-		if can_spawn_boss == true and current_wave == 2:
-			can_spawn_boss = false
-			yellow_boss_timer.start()
 		if current_wave >10:
 			get_tree().change_scene_to_file("res://scenes/title_screen.tscn")
 	_wave_timer.start(wave_length)
@@ -216,7 +219,7 @@ func _stop_wave():
 	
 	current_wave += 1
 	upgrade_menu.visible = true
-	wave_length *=1.3
+	wave_length *=1.15
 	_open_shop()
 	enemies.queue_free()
 	var new_reusable_enemies = reusable_enemies_scene.instantiate()
@@ -292,6 +295,14 @@ func _on_texture_button_2_button_up() -> void:
 		if shop2_item == efficiency:
 			efficiency_times_bought +=1
 		shop2_item = soldout.instantiate()
+		if shop2_item == jelly:
+			jelly_times_bought +=1
+		if shop2_item == heat_seeker:
+			heat_seeker_times_bought +=1
+		if shop2_item == duplicator:
+			duplicator_times_bought +=1
+		if shop2_item == seed:
+			seed_times_bought +=1
 		shop2_cost = 999999999999.0
 		shop_icon2.get_child(0).queue_free()
 		shop_icon2.add_child(soldout.instantiate())
@@ -321,7 +332,7 @@ func _open_shop():
 		shop_icon1.get_child(0).queue_free()
 		shop_icon2.get_child(0).queue_free()
 		shop_icon3.get_child(0).queue_free()
-	var rand_upgrade1 = randi_range(1,6)
+	var rand_upgrade1 = randi_range(1,10)
 	if rand_upgrade1 == 1:
 		shop_icon1.add_child(dumbell.instantiate())
 		shop1_item = dumbell
@@ -364,7 +375,35 @@ func _open_shop():
 		shop1_cost *= (efficiency_times_bought * 0.2)
 		roundi(shop1_cost)
 		shop_label1.text = str(shop1_cost)
-	var rand_upgrade2 = randi_range(1,5)
+	if rand_upgrade1 == 7:
+		shop_icon1.add_child(jelly.instantiate())
+		shop1_item = jelly
+		shop1_cost = 15
+		shop1_cost *= (jelly_times_bought * 0.2)
+		roundi(shop1_cost)
+		shop_label1.text = str(shop1_cost)
+	if rand_upgrade1 == 8:
+		shop_icon1.add_child(heat_seeker.instantiate())
+		shop1_item = heat_seeker
+		shop1_cost = 15
+		shop1_cost *= (heat_seeker_times_bought * 0.2)
+		roundi(shop1_cost)
+		shop_label1.text = str(shop1_cost)
+	if rand_upgrade1 == 9:
+		shop_icon1.add_child(duplicator.instantiate())
+		shop1_item = duplicator
+		shop1_cost = 15
+		shop1_cost *= (duplicator_times_bought * 0.2)
+		roundi(shop1_cost)
+		shop_label1.text = str(shop1_cost)
+	if rand_upgrade1 == 10:
+		shop_icon1.add_child(seed.instantiate())
+		shop1_item = seed
+		shop1_cost = 15
+		shop1_cost *= (seed_times_bought * 0.2)
+		roundi(shop1_cost)
+		shop_label1.text = str(shop1_cost)
+	var rand_upgrade2 = randi_range(1,10)
 	if rand_upgrade2 == 1:
 		shop_icon2.add_child(dumbell.instantiate())
 		shop2_item = dumbell
@@ -407,7 +446,35 @@ func _open_shop():
 		shop2_cost *= (efficiency_times_bought * 0.2)
 		round(shop2_cost)
 		shop_label2.text = str(shop2_cost)
-	var rand_upgrade3 = randi_range(1,5)
+	if rand_upgrade2 == 7:
+		shop_icon2.add_child(jelly.instantiate())
+		shop2_item = jelly
+		shop2_cost = 15
+		shop2_cost *= (jelly_times_bought * 0.2)
+		roundi(shop2_cost)
+		shop_label2.text = str(shop2_cost)
+	if rand_upgrade2 == 8:
+		shop_icon2.add_child(heat_seeker.instantiate())
+		shop2_item = heat_seeker
+		shop2_cost = 105
+		shop2_cost *= (heat_seeker_times_bought * 0.2)
+		roundi(shop2_cost)
+		shop_label2.text = str(shop2_cost)
+	if rand_upgrade2 == 9:
+		shop_icon2.add_child(duplicator.instantiate())
+		shop2_item = duplicator
+		shop2_cost = 15
+		shop2_cost *= (duplicator_times_bought * 0.2)
+		roundi(shop2_cost)
+		shop_label2.text = str(shop2_cost)
+	if rand_upgrade2 == 10:
+		shop_icon2.add_child(seed.instantiate())
+		shop2_item = seed
+		shop2_cost = 15
+		shop2_cost *= (seed_times_bought * 0.2)
+		roundi(shop2_cost)
+		shop_label2.text = str(shop2_cost)
+	var rand_upgrade3 = randi_range(1,10)
 	if rand_upgrade3 == 1:
 		shop_icon3.add_child(dumbell.instantiate())
 		shop3_item = dumbell
@@ -450,6 +517,36 @@ func _open_shop():
 		shop3_cost *= (efficiency_times_bought * 0.2)
 		roundi(shop3_cost)
 		shop_label3.text = str(shop3_cost)
+	if rand_upgrade3 == 7:
+		shop_icon3.add_child(jelly.instantiate())
+		shop3_item = jelly
+		shop3_cost = 15
+		shop3_cost *= (jelly_times_bought * 0.2)
+		roundi(shop3_cost)
+		shop_label3.text = str(shop3_cost)
+	if rand_upgrade3 == 8:
+		shop_icon3.add_child(heat_seeker.instantiate())
+		shop3_item = heat_seeker
+		shop3_cost = 15
+		shop3_cost *= (heat_seeker_times_bought * 0.2)
+		roundi(shop3_cost)
+		shop_label3.text = str(shop3_cost)
+	if rand_upgrade3 == 9:
+		shop_icon3.add_child(duplicator.instantiate())
+		shop3_item = duplicator
+		shop3_cost = 15
+		shop3_cost *= (duplicator_times_bought * 0.2)
+		roundi(shop3_cost)
+	if rand_upgrade3 == 10:
+		shop_icon3.add_child(seed.instantiate())
+		shop3_item = seed
+		shop3_cost = 15
+		shop3_cost *= (seed_times_bought * 0.2)
+		roundi(shop3_cost)
+		shop_label3.text = str(shop3_cost)
+
+
+		shop_label3.text = str(shop3_cost)
 	shop_description1.text = shop1_item.instantiate().upgrade.description
 	shop_description2.text = shop2_item.instantiate().upgrade.description
 	shop_description3.text = shop3_item.instantiate().upgrade.description
@@ -467,6 +564,14 @@ func _on_texture_button_button_up() -> void:
 			boots_times_bought +=1
 		if shop1_item == efficiency:
 			efficiency_times_bought +=1
+		if shop1_item == jelly:
+			jelly_times_bought +=1
+		if shop1_item == heat_seeker:
+			heat_seeker_times_bought +=1
+		if shop1_item == duplicator:
+			duplicator_times_bought +=1
+		if shop1_item == seed:
+			seed_times_bought +=1
 		shop1_item = soldout.instantiate()
 		shop1_cost = 9999999999999.0
 		shop_icon1.get_child(0).queue_free()
@@ -488,6 +593,14 @@ func _on_texture_button_3_button_up() -> void:
 			boots_times_bought +=1
 		if shop3_item == efficiency:
 			efficiency_times_bought +=1
+		if shop3_item == jelly:
+			jelly_times_bought +=1
+		if shop3_item == heat_seeker:
+			heat_seeker_times_bought +=1
+		if shop3_item == duplicator:
+			duplicator_times_bought +=1
+		if shop3_item == seed:
+			seed_times_bought +=1
 		shop3_item = soldout.instantiate()
 		shop3_cost = 999999999999.0
 		shop_icon3.get_child(0).queue_free()
@@ -536,11 +649,13 @@ func _on_yellow_basic_spawner_timer_timeout() -> void:
 	yellow_basic_grunt_timer.start(3)
 
 
-func _on_yellow_basic_charger_timer_timeout() -> void:
+
+
+func _on_yellow_elite_charger_timer_timeout() -> void:
 	_spawn_enemy(yellow_basic_charger)
 	yellow_basic_charger_timer.start(3)
 
 
-func _on_yellow_elite_charger_timer_timeout() -> void:
+func _on_yellow_charger_timer_timeout() -> void:
 	_spawn_enemy(yellow_basic_charger)
 	yellow_basic_charger_timer.start(3)

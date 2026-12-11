@@ -146,25 +146,43 @@ text = "Play"
 [node name="enemies" parent="." unique_id=1636411430 instance=ExtResource("4_1ed4j")]
 
 [node name="RedBasicTimer" type="Timer" parent="." unique_id=531095103]
+one_shot = true
 
 [node name="RedprojectileTimer" type="Timer" parent="." unique_id=996181220]
+one_shot = true
 
 [node name="RedchargerTimer" type="Timer" parent="." unique_id=716136910]
+one_shot = true
 
 [node name="RedBasicEliteTimer" type="Timer" parent="." unique_id=215312795]
+one_shot = true
 
 [node name="RedprojectileEliteTimer" type="Timer" parent="." unique_id=1043585246]
+one_shot = true
 
 [node name="RedhybridgruntTimer" type="Timer" parent="." unique_id=1368843422]
 wait_time = 7.0
+one_shot = true
 
 [node name="RedprojectilegruntTimer" type="Timer" parent="." unique_id=844353770]
+one_shot = true
 
 [node name="YellowBasicTimer" type="Timer" parent="." unique_id=1874887447]
+one_shot = true
 
 [node name="YellowProjectileTimer" type="Timer" parent="." unique_id=307790760]
+one_shot = true
 
 [node name="YellowBasicGruntTimer" type="Timer" parent="." unique_id=1659312720]
+one_shot = true
+
+[node name="YellowChargerTimer" type="Timer" parent="." unique_id=1938637200]
+one_shot = true
+
+[node name="YellowEliteChargerTimer" type="Timer" parent="." unique_id=25372751]
+one_shot = true
+
+[node name="YellowBasicSpawnerTimer" type="Timer" parent="." unique_id=186964429]
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="button_up" from="Node2D/shop_window/TextureButton" to="." method="_on_texture_button_button_up"]
@@ -180,3 +198,9 @@ wait_time = 7.0
 [connection signal="timeout" from="RedprojectileEliteTimer" to="." method="_on_redprojectile_elite_timer_timeout"]
 [connection signal="timeout" from="RedhybridgruntTimer" to="." method="_on_redhybridgrunt_timer_timeout"]
 [connection signal="timeout" from="RedprojectilegruntTimer" to="." method="_on_redprojectilegrunt_timer_timeout"]
+[connection signal="timeout" from="YellowBasicTimer" to="." method="_on_yellow_basic_timer_timeout"]
+[connection signal="timeout" from="YellowProjectileTimer" to="." method="_on_yellow_projectile_timer_timeout"]
+[connection signal="timeout" from="YellowBasicGruntTimer" to="." method="_on_yellow_basic_grunt_timer_timeout"]
+[connection signal="timeout" from="YellowChargerTimer" to="." method="_on_yellow_charger_timer_timeout"]
+[connection signal="timeout" from="YellowEliteChargerTimer" to="." method="_on_yellow_elite_charger_timer_timeout"]
+[connection signal="timeout" from="YellowBasicSpawnerTimer" to="." method="_on_yellow_basic_spawner_timer_timeout"]

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Upgrade_Resource" format=3 uid="uid://dpyp0ob84w0vu"]
+
+[ext_resource type="Script" uid="uid://20drklt0scs0" path="res://scripts/upgrade_resource.gd" id="1_ocnh3"]
+[ext_resource type="Texture2D" uid="uid://3seg4e870tcg" path="res://assets/Seed.png" id="2_0tou6"]
+
+[resource]
+script = ExtResource("1_ocnh3")
+texture = ExtResource("2_0tou6")
+cooldown_buff = -0.05
+projectile_grow = true
+projectile_grow_speed = 0.01
+description = "+Grow"
+cost = 10
+metadata/_custom_type_script = "uid://20drklt0scs0"

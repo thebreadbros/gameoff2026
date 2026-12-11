@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Upgrade_Resource" format=3 uid="uid://d2a3nmgwmgotr"]
+
+[ext_resource type="Script" uid="uid://20drklt0scs0" path="res://scripts/upgrade_resource.gd" id="1_l4x2b"]
+[ext_resource type="Texture2D" uid="uid://f1sdww70sky1" path="res://assets/duplicator.png" id="2_ed3dn"]
+
+[resource]
+script = ExtResource("1_l4x2b")
+texture = ExtResource("2_ed3dn")
+pierce_buff = 1
+cooldown_buff = -0.5
+projectile_split = true
+projectile_split_amount = 1
+description = "+Split"
+cost = 10
+metadata/_custom_type_script = "uid://20drklt0scs0"

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cj5yd2xijaubs"]
+
+[ext_resource type="Script" uid="uid://gshnciqedgnk" path="res://Upgrade_base.gd" id="1_u8vsd"]
+[ext_resource type="Resource" uid="uid://x4xjv4m0yps5" path="res://resources/upgrades/jelly.tres" id="2_t7j7e"]
+[ext_resource type="Texture2D" uid="uid://dvatprv8kbirg" path="res://assets/jelly.png" id="3_h2i1i"]
+
+[node name="upgrade" type="Node2D" unique_id=1986979281 node_paths=PackedStringArray("_sprite")]
+script = ExtResource("1_u8vsd")
+_sprite = NodePath("Sprite2D")
+upgrade = ExtResource("2_t7j7e")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=44091052]
+texture = ExtResource("3_h2i1i")
