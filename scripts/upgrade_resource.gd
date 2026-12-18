@@ -14,6 +14,9 @@ class_name Upgrade_Resource
 @export var projectile_split_amount:int
 @export var projectile_grow:bool
 @export var projectile_grow_speed:float
+@export var projectile_explode:bool
+@export var projectile_explode_size:float
+@export var projectile_explode_damage:int
 @export var health_buff:int
 @export var defense_buff:int
 @export var description:String

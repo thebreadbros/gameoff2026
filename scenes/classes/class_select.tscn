@@ -9,6 +9,15 @@
 [ext_resource type="Texture2D" uid="uid://c7ld1d5386fmu" path="res://assets/ui/button square hover.png" id="4_rapg1"]
 [ext_resource type="Texture2D" uid="uid://5oyp2b4c43sy" path="res://assets/classes/michael_class.png" id="8_rapg1"]
 [ext_resource type="AudioStream" uid="uid://dxjehhx8y8ui4" path="res://Peaceful beat.wav" id="9_6dq7k"]
+[ext_resource type="Texture2D" uid="uid://owi3vh7eo03s" path="res://assets/ui/button wide idle.png" id="10_dox1i"]
+[ext_resource type="Texture2D" uid="uid://b6mec2pt0buhg" path="res://assets/ui/button wide clicked.png" id="11_bn6ud"]
+[ext_resource type="Texture2D" uid="uid://cmipiwqwor0v0" path="res://assets/ui/button wide hover.png" id="12_ybw3d"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6dq7k"]
+font_size = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_23rb7"]
+font_size = 100
 
 [node name="class_select" type="Node2D" unique_id=1340962242]
 script = ExtResource("1_1srkw")
@@ -17,9 +26,9 @@ script = ExtResource("1_1srkw")
 
 [node name="Container" type="GridContainer" parent="." unique_id=1635785321]
 offset_left = -245.0
-offset_top = -58.0
+offset_top = -155.0
 offset_right = 255.0
-offset_bottom = 434.0
+offset_bottom = -35.0
 columns = 4
 
 [node name="TextureButton" type="TextureButton" parent="Container" unique_id=2089147173]
@@ -84,9 +93,93 @@ text = "Choose your class"
 stream = ExtResource("9_6dq7k")
 volume_db = -10.0
 autoplay = true
-stream_paused = true
+
+[node name="DifficultyButton" type="TextureButton" parent="." unique_id=1197703633]
+offset_left = -62.0
+offset_top = -13.0
+offset_right = 58.0
+offset_bottom = 107.0
+texture_normal = ExtResource("2_1srkw")
+texture_pressed = ExtResource("3_omvqn")
+texture_hover = ExtResource("4_rapg1")
+
+[node name="Label" type="Label" parent="DifficultyButton" unique_id=670099145]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 28.0
+offset_right = -4.0
+offset_bottom = -23.0
+text = "Med"
+label_settings = SubResource("LabelSettings_6dq7k")
+
+[node name="DifficultyButton2" type="TextureButton" parent="." unique_id=556750468]
+offset_left = -225.0
+offset_top = -12.0
+offset_right = -105.0
+offset_bottom = 108.0
+texture_normal = ExtResource("2_1srkw")
+texture_pressed = ExtResource("3_omvqn")
+texture_hover = ExtResource("4_rapg1")
+
+[node name="Label" type="Label" parent="DifficultyButton2" unique_id=227961264]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 24.0
+offset_right = -4.0
+offset_bottom = -27.0
+text = "Easy"
+label_settings = SubResource("LabelSettings_6dq7k")
+
+[node name="DifficultyButton3" type="TextureButton" parent="." unique_id=1227873409]
+offset_left = 106.0
+offset_top = -16.0
+offset_right = 226.0
+offset_bottom = 104.0
+texture_normal = ExtResource("2_1srkw")
+texture_pressed = ExtResource("3_omvqn")
+texture_hover = ExtResource("4_rapg1")
+
+[node name="Label" type="Label" parent="DifficultyButton3" unique_id=2043836043]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 26.0
+offset_right = -6.0
+offset_bottom = -25.0
+text = "Hard"
+label_settings = SubResource("LabelSettings_6dq7k")
+
+[node name="BeginButton" type="TextureButton" parent="." unique_id=1101729009]
+offset_left = -160.0
+offset_top = 118.0
+offset_right = 160.0
+offset_bottom = 238.0
+texture_normal = ExtResource("10_dox1i")
+texture_pressed = ExtResource("11_bn6ud")
+texture_hover = ExtResource("12_ybw3d")
+
+[node name="Label" type="Label" parent="BeginButton" unique_id=1336218390]
+layout_mode = 0
+offset_left = 22.0
+offset_top = -23.0
+offset_right = 345.0
+offset_bottom = 114.0
+text = "Begin"
+label_settings = SubResource("LabelSettings_23rb7")
 
 [connection signal="button_up" from="Container/TextureButton" to="." method="_on_texture_button_button_up"]
 [connection signal="button_up" from="Container/TextureButton2" to="." method="_on_texture_button_2_button_up"]
 [connection signal="button_up" from="Container/TextureButton3" to="." method="_on_texture_button_3_button_up"]
 [connection signal="button_up" from="Container/TextureButton4" to="." method="_on_texture_button_4_button_up"]
+[connection signal="button_up" from="DifficultyButton" to="." method="_on_difficulty_button_button_up"]
+[connection signal="button_up" from="DifficultyButton2" to="." method="_on_difficulty_button_2_button_up"]
+[connection signal="button_up" from="DifficultyButton3" to="." method="_on_difficulty_button_3_button_up"]
+[connection signal="button_up" from="BeginButton" to="." method="_on_begin_button_button_up"]

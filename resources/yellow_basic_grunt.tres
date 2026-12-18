@@ -7,7 +7,7 @@
 script = ExtResource("1_5r6eu")
 _name = "Yellow Grunt"
 colour = 2
-max_health = 60
+max_health = 90
 speed = 1200.0
 damage = 1.0
 defense = 10

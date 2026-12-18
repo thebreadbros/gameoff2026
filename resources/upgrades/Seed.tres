@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_ocnh3")
 texture = ExtResource("2_0tou6")
-cooldown_buff = -0.05
+cooldown_buff = -0.01
 projectile_grow = true
 projectile_grow_speed = 0.01
 description = "+Grow"

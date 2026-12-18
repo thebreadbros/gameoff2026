@@ -13,6 +13,7 @@ extends CharacterBody2D
 @onready var main = get_tree().get_root()
 @onready var enemies = get_parent()
 
+
 var coin = preload("res://scenes/coin.tscn")
 
 var projectile_sample = preload("res://scenes/enemies/enemy_projectile.tscn")
@@ -23,6 +24,11 @@ var player
 
 var value:int
 
+var knockback:bool
+
+var can_look_at_player = true
+var can_charge_special_attack = true
+
 
 enum ENEMY_COLOUR {RED,GREEN,YELLOW,BLUE,PURPLE,GREY,ORANGE,MONOCHROME}
 enum ENEMY_TYPE {BASIC,CHARGER,RUNNER,PASSIVE}
@@ -30,7 +36,7 @@ enum ENEMY_TYPE {BASIC,CHARGER,RUNNER,PASSIVE}
 var projectiles_spawned = 0
 
 var can_shoot_projectile = false
-var can_use_special_attack = false
+var can_use_special_attack = true
 var is_using_special_attack = false
 
 var is_in_player_range = false
@@ -47,12 +53,14 @@ var dir:Vector2
 var _name:String
 var colour
 var type
+var boss = false
 var max_health:int
 var spawn_wave:int
 var speed:float
 var damage:int
 var special_attack:bool
 var special_attack_cooldown:float
+var special_attack_length:float
 var defense:int
 var projectiles:bool
 var projectile_speed:float
@@ -66,13 +74,16 @@ func _ready() -> void:
 	_name = enemy_stats._name
 	colour = enemy_stats.colour
 	type = enemy_stats.type
+	boss = enemy_stats.boss
 	max_health = enemy_stats.max_health
 	spawn_wave = enemy_stats.spawn_wave
 	speed = enemy_stats.speed
 	damage = enemy_stats.damage
 	special_attack = enemy_stats.special_attack
 	special_attack_cooldown = enemy_stats.special_attack_cooldown
+	special_attack_length = enemy_stats.special_attack_length
 	defense = enemy_stats.defense
+	knockback = enemy_stats.knockback
 	projectiles = enemy_stats.projectiles
 	projectile_speed = enemy_stats.projectile_speed
 	projectile_amount = enemy_stats.projectile_amount
@@ -84,8 +95,8 @@ func _ready() -> void:
 	projectile_timer.start(projectile_cooldown + randf_range(0,projectile_cooldown * 3))
 	special_attack_cooldown_timer.start(special_attack_cooldown)
 
-	damage *= difficulty_scale.sample(Global.current_wave)
-	max_health *= difficulty_scale.sample(Global.current_wave)
+	damage *= Global.difficulty.sample(Global.current_wave)
+	max_health *= Global.difficulty.sample(Global.current_wave)
 	round(damage)
 	round(max_health)
 	if damage == 0:
@@ -103,19 +114,34 @@ func _process(delta: float) -> void:
 			velocity = dir* speed * delta
 			
 	if type == ENEMY_TYPE.CHARGER:
+		#if !is_being_knocked_back:
+			#if can_use_special_attack ==true:
+				#velocity = dir* (speed * 10)* delta
+				#is_using_special_attack = true
+				#if can_use_special_attack == true and !is_being_knocked_back:
+					#can_use_special_attack = false
+					#dir = global_position.direction_to(Global.Player.global_position)
+					#special_attack_timer.start(special_attack_length)
+			#elif is_using_special_attack == false:
+				#dir = global_position.direction_to(Global.Player.global_position)
+				#velocity = dir* speed * delta
 		if !is_being_knocked_back:
-			if can_use_special_attack ==true:
-				velocity = dir* (speed * 10)* delta
-				is_using_special_attack = true
-				if can_use_special_attack == true and !is_being_knocked_back:
-					can_use_special_attack = false
+
+			if can_use_special_attack == true:
+				if  can_look_at_player == true:
 					dir = global_position.direction_to(Global.Player.global_position)
-					special_attack_timer.start(special_attack_cooldown +randf_range(0,3))
-			if is_using_special_attack == false:
+					can_look_at_player = false
+				velocity = dir * (speed *10) * delta
+				is_using_special_attack = true
+				if can_charge_special_attack == true and !is_being_knocked_back:
+					can_charge_special_attack = false
+					special_attack_timer.start(special_attack_length)
+			if can_use_special_attack == false:
 				dir = global_position.direction_to(Global.Player.global_position)
 				velocity = dir* speed * delta
-
-
+				#if can_charge_special_attack == true:
+					#special_attack_timer.start(special_attack_cooldown)
+					#can_charge_special_attack = false
 
 	if type == ENEMY_TYPE.RUNNER:
 		if is_being_knocked_back == false:
@@ -200,7 +226,7 @@ func _process(delta: float) -> void:
 	if has_died == false and current_health <= 0:
 		death_timer.start(0.25)
 		_anim_player.play("die")
-		var worth_amount = randi_range(1,value)
+		var worth_amount = randi_range(ceili(value/3),value)
 		for i in worth_amount:
 			var new_coin = coin.instantiate()
 			new_coin.global_position = global_position
@@ -208,7 +234,7 @@ func _process(delta: float) -> void:
 			new_coin.global_position.y += randf_range(-15,15)
 			enemies.add_child(new_coin)
 		has_died = true
-		queue_free()
+		death_timer.start(0.25)
 	move_and_slide()
 
 func _on_timer_timeout() -> void:
@@ -217,6 +243,8 @@ func _on_timer_timeout() -> void:
 
 
 func _on_death_timer_timeout() -> void:
+	if boss == true:
+		Global.can_finish_wave = true
 	queue_free()
 
 
@@ -226,11 +254,12 @@ func _on_projectile_timer_timeout() -> void:
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
-		is_being_knocked_back = true
-		body.current_health -= damage
-		dir = global_position.direction_to(Global.Player.global_position) * -1
-		velocity = dir* 2000 * get_physics_process_delta_time()
-		knockback_timer.start(0.05)
+		if knockback == true:
+			is_being_knocked_back = true
+			body.current_health -= damage
+			dir = global_position.direction_to(Global.Player.global_position) * -1
+			velocity = dir* 2000 * get_physics_process_delta_time()
+			knockback_timer.start(0.05)
 
 
 func _on_knockback_timer_timeout() -> void:
@@ -240,10 +269,11 @@ func _on_knockback_timer_timeout() -> void:
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	if area.is_in_group("player"):
-		is_being_knocked_back = true
-		dir = global_position.direction_to(Global.Player.global_position) * -1
-		velocity = dir* 2000 * get_physics_process_delta_time()
-		knockback_timer.start(0.05)
+		if knockback == true:
+			is_being_knocked_back = true
+			dir = global_position.direction_to(Global.Player.global_position) * -1
+			velocity = dir* 2000 * get_physics_process_delta_time()
+			knockback_timer.start(0.05)
 
 
 func _on_area_2d_2_body_entered(body: Node2D) -> void:
@@ -252,14 +282,19 @@ func _on_area_2d_2_body_entered(body: Node2D) -> void:
 
 
 func _on_special_attack_timer_timeout() -> void:
+	is_using_special_attack  = false
 	can_use_special_attack = false
-	is_using_special_attack = false
-	special_attack_cooldown_timer.start(special_attack_cooldown * randf_range(2,3))
+	can_look_at_player = true
+	dir = global_position.direction_to(Global.Player.global_position)
+	velocity = Vector2.ZERO
+	special_attack_cooldown_timer.start(special_attack_cooldown)
 	
 
 
 func _on_special_attack_cooldown_timer_timeout() -> void:
 	can_use_special_attack = true
+	can_look_at_player = true
+	 
 
 
 func _on_area_2d_3_body_exited(body: Node2D) -> void:

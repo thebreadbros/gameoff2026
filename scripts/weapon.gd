@@ -24,6 +24,9 @@ var projectile_split
 var projectile_split_amount
 var projectile_grow:bool
 var projectile_grow_speed = 0
+var projectile_explode = false
+var projectile_explode_damage = 0
+var projectile_explode_size = 0
 var can_attack = true
 var is_attacking = false
 var bullet = preload("res://scenes/bullet.tscn")
@@ -57,6 +60,9 @@ func _ready() -> void:
 		projectile_split_amount = Global.projectile_split_amount
 		projectile_grow = Global.projectile_grow
 		projectile_grow_speed = Global.projectile_grow_speed
+		projectile_explode = Global.projectile_explode
+		projectile_explode_damage = Global.projectile_explode_damage
+		projectile_explode_size = Global.projectile_explode_size
 		weapon_type = Global.weapon_type
 		subclass = Global.subclass
 	else:
@@ -71,6 +77,9 @@ func _ready() -> void:
 		projectile_lifetime = current_weapon.projectile_lifetime
 		weapon_type = current_weapon.weapon_type
 		subclass = current_weapon.subclass
+		projectile_explode = current_weapon.projectile_explode
+		projectile_explode_damage = current_weapon.projectile_explode_damage
+		projectile_explode_size = current_weapon.projectile_explode_size
 	_sprite.texture = current_weapon._texture
 	current_weapon = Global.starting_weapon
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -91,6 +100,9 @@ func _process(delta: float) -> void:
 	Global.projectile_split_amount = projectile_split_amount
 	Global.projectile_grow = projectile_grow
 	Global.projectile_grow_speed = projectile_grow_speed
+	Global.projectile_explode = projectile_explode
+	Global.projectile_explode_damage = projectile_explode_damage
+	Global.projectile_explode_size = projectile_explode_size
 	Global.weapon_type = weapon_type
 	Global.subclass = subclass
 	current_weapon = Global.starting_weapon
@@ -125,6 +137,9 @@ func _process(delta: float) -> void:
 			new_projectile.projectile_split = projectile_split
 			new_projectile.projectile_grow = projectile_grow
 			new_projectile.projectile_grow_speed = projectile_grow_speed
+			new_projectile.projectile_explode = projectile_explode
+			new_projectile.projectile_explode_damage = projectile_explode_damage
+			new_projectile.projectile_explode_size = projectile_explode_size
 			can_attack = false
 			_attack_cooldown_timer.start(cooldown)
 			main.add_child(new_projectile)
@@ -144,6 +159,9 @@ func _process(delta: float) -> void:
 				new_projectile.projectile_split = projectile_split
 				new_projectile.projectile_grow = projectile_grow
 				new_projectile.projectile_grow_speed = projectile_grow_speed
+				new_projectile.projectile_explode = projectile_explode
+				new_projectile.projectile_explode_damage = projectile_explode_damage
+				new_projectile.projectile_explode_size = projectile_explode_size
 				if projectiles_spawned == 1:
 					new_projectile.spawnrot = projectile_spread
 				if projectiles_spawned == 2:
@@ -168,6 +186,9 @@ func _process(delta: float) -> void:
 				new_projectile.splits_left = projectile_split_amount
 				new_projectile.projectile_split = projectile_split
 				new_projectile.projectile_grow = projectile_grow
+				new_projectile.projectile_explode = projectile_explode
+				new_projectile.projectile_explode_damage = projectile_explode_damage
+				new_projectile.projectile_explode_size = projectile_explode_size
 				if projectiles_spawned == 1:
 					new_projectile.spawnrot = projectile_spread
 				if projectiles_spawned == 2:
@@ -175,7 +196,7 @@ func _process(delta: float) -> void:
 				if projectiles_spawned == 3:
 					new_projectile.spawnrot = 0
 				can_attack = false
-				_attack_cooldown_timer.start()
+				_attack_cooldown_timer.start(cooldown)
 				main.add_child(new_projectile)
 			_audio_player.play(global_position)
 			projectiles_spawned = 0
@@ -194,6 +215,9 @@ func _process(delta: float) -> void:
 				new_projectile.splits_left = projectile_split_amount
 				new_projectile.projectile_split = projectile_split
 				new_projectile.projectile_grow = projectile_grow
+				new_projectile.projectile_explode = projectile_explode
+				new_projectile.projectile_explode_damage = projectile_explode_damage
+				new_projectile.projectile_explode_size = projectile_explode_size
 				if projectiles_spawned == 1:
 					new_projectile.spawnrot = projectile_spread
 				if projectiles_spawned == 2:
@@ -203,7 +227,7 @@ func _process(delta: float) -> void:
 				if projectiles_spawned == 4:
 					new_projectile.spawnrot = 0
 				can_attack = false
-				_attack_cooldown_timer.start()
+				_attack_cooldown_timer.start(cooldown)
 				main.add_child(new_projectile)
 			_audio_player.play()
 			projectiles_spawned = 0
@@ -212,7 +236,7 @@ func _process(delta: float) -> void:
 	elif Input.is_action_pressed("attack") and can_attack == true and weapon_type == WEAPONTYPE.melee:
 		can_attack = false
 		is_attacking = true
-		_attack_cooldown_timer.start(current_weapon.cooldown)
+		_attack_cooldown_timer.start(cooldown)
 		if h_dir == "left":
 			_anim_player.play("melee_attack_right")
 		else:

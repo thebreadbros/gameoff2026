@@ -8,7 +8,7 @@
 script = ExtResource("1_yc8fe")
 _name = "Yellow Commander"
 colour = 2
-max_health = 50
+max_health = 100
 damage = 10.0
 projectiles = true
 projectile_amount = 1

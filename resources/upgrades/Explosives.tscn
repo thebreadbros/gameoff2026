@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bw6b8rv4cg5hq"]
+
+[ext_resource type="Script" uid="uid://gshnciqedgnk" path="res://Upgrade_base.gd" id="1_h2unf"]
+[ext_resource type="Resource" uid="uid://cw6agxphax16c" path="res://resources/upgrades/Explosives.tres" id="2_7pw8c"]
+[ext_resource type="Texture2D" uid="uid://kkf2dhmoig6l" path="res://assets/Explosives.png" id="3_uohjr"]
+
+[node name="upgrade" type="Node2D" unique_id=1986979281 node_paths=PackedStringArray("_sprite")]
+script = ExtResource("1_h2unf")
+_sprite = NodePath("Sprite2D")
+upgrade = ExtResource("2_7pw8c")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=44091052]
+texture = ExtResource("3_uohjr")

@@ -1,7 +1,8 @@
 extends CharacterBody2D
 
 @onready var _lifetime_timer = $Timer
-@onready var homing_area = $Area2D2
+@onready var homing_area = $HomingArea
+var explosion_area = preload("res://scenes/explosion_area.tscn")
 
 var bullet = preload("res://scenes/bullet.tscn")
 
@@ -22,6 +23,9 @@ var projectile_split = false
 var splits_left = 0
 var projectile_grow = true
 var projectile_grow_speed = 0.01
+var projectile_explode = false
+var projectile_explode_damage
+var projectile_explode_size
 var target:Node = null
 var collision
 
@@ -46,6 +50,9 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	position += transform.x * speed * delta
 	if pierce_left <= 0:
+		if projectile_explode == true:
+			explosion_area.disabled = false
+			pass
 		queue_free()
 	if target:
 		look_at(target.global_position)
@@ -61,6 +68,13 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 	if area.is_in_group("player"):
 		pass
 	if area.is_in_group("enemy"):
+		if projectile_explode == true:
+			var new_explosion = explosion_area.instantiate()
+			new_explosion.global_position = global_position
+			new_explosion.projectile_explode_damage = projectile_explode_damage
+			new_explosion.projectile_explode_size = projectile_explode_size
+			Global.enemy_scene.add_child(new_explosion)
+
 		if projectile_bounce == true:
 			dir = dir.bounce(area.position)
 			homing_area.set_collision_layer_value(1,false)
@@ -100,14 +114,11 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 			new_bullet2.projectile_grow = projectile_grow
 			new_bullet2.projectile_grow_speed = projectile_grow_speed
 			Global.enemy_scene.add_child(new_bullet2)
-
-		area.owner.current_health -= ceil(Global.Player.weapon.damage * scale.x)
 		if area:
+			area.owner.current_health -= ceil(Global.Player.weapon.damage * scale.x)
 			area.owner._anim_player.stop()
 			area.owner.hit = true
 			pierce_left -=1
-			if projectile_split == true:
-				queue_free()
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player") and body == self:
 		pass

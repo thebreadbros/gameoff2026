@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dl4fyuyf2f4y4"]
+
+[ext_resource type="Script" uid="uid://dqegqrc0uww5h" path="res://explosion_area.gd" id="1_k1l10"]
+[ext_resource type="Texture2D" uid="uid://djmb6ni72f2s8" path="res://assets/smoke_particle.png" id="2_evhji"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_l5glv"]
+radius = 47.169907
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_iswsu"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(10, 10, 1)
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 5.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+angle_min = -720.0
+angle_max = 720.0
+gravity = Vector3(0, 0, 0)
+linear_accel_min = -50.0
+linear_accel_max = 49.999996
+scale_max = 1.5
+
+[node name="ExplosionArea" type="Area2D" unique_id=99955635 groups=["explosion_area"]]
+script = ExtResource("1_k1l10")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=643516627]
+shape = SubResource("CircleShape2D_l5glv")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1184011329]
+emitting = false
+amount = 100
+texture = ExtResource("2_evhji")
+one_shot = true
+preprocess = 1.0
+explosiveness = 0.1
+collision_base_size = 0.0
+process_material = SubResource("ParticleProcessMaterial_iswsu")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Upgrade_Resource" format=3 uid="uid://cw6agxphax16c"]
+
+[ext_resource type="Script" uid="uid://20drklt0scs0" path="res://scripts/upgrade_resource.gd" id="1_0kdb1"]
+[ext_resource type="Texture2D" uid="uid://kkf2dhmoig6l" path="res://assets/Explosives.png" id="2_swbrc"]
+
+[resource]
+script = ExtResource("1_0kdb1")
+texture = ExtResource("2_swbrc")
+damage_buff = -1
+cooldown_buff = -0.025
+projectile_explode = true
+projectile_explode_size = 0.25
+projectile_explode_damage = 5
+description = "+Explode"
+cost = 4
+metadata/_custom_type_script = "uid://20drklt0scs0"

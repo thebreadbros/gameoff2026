@@ -7,7 +7,7 @@
 script = ExtResource("1_l4x2b")
 texture = ExtResource("2_ed3dn")
 pierce_buff = 1
-cooldown_buff = -0.5
+cooldown_buff = -0.01
 projectile_split = true
 projectile_split_amount = 1
 description = "+Split"

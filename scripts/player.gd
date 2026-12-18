@@ -170,6 +170,8 @@ func _apply_buffs():
 		current_health = max_health
 		weapon.projectile_split_amount += temp_upgrade.projectile_split_amount_buff
 		weapon.projectile_grow_speed += temp_upgrade.projectile_grow_speed_buff
+		weapon.projectile_explode_damage += temp_upgrade.projectile_explode_damage_buff
+		weapon.projectile_explode_size += temp_upgrade.projectile_explode_size_buff
 		if weapon.projectile_bounce != true:
 			weapon.projectile_bounce = temp_upgrade.projectile_bounce_buff
 		if weapon.projectile_home != true:
@@ -178,6 +180,8 @@ func _apply_buffs():
 			weapon.projectile_split = temp_upgrade.projectile_split_buff
 		if weapon.projectile_grow != true:
 			weapon.projectile_grow = temp_upgrade.projectile_grow_buff
+		if weapon.projectile_explode != true:
+			weapon.projectile_explode = temp_upgrade.projectile_explode_buff
 		#weapon.projectile_lifetime +=temp_upgrade.projectile_lifetime_buff
 		temp_upgrade.queue_free()
 
